@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕГЭ-тренажёр — подготовка к ЕГЭ</title>
+<meta name="description" content="Офлайн-тренажёр для подготовки к ЕГЭ: 16 предметов, 156 заданий с разборами, уровнями сложности и тренировочными вариантами.">
+<meta name="theme-color" content="#125a4b">
+<meta property="og:title" content="ЕГЭ-тренажёр">
+<meta property="og:description" content="16 предметов, 156 заданий, уровни сложности и тренировочные варианты с проверкой после завершения.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23125a4b'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h28' stroke='%23fffdf8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f4f0e6;
+    --paper-2:#fbf8f1;
+    --card:#fffdf8;
+    --ink:#18232c;
+    --ink-2:#33414c;
+    --muted:#66727b;
+    --line:#d8d0c0;
+    --line-strong:#b9ae9a;
+    --accent:#125a4b;
+    --accent-2:#1c7662;
+    --accent-soft:#dfece6;
+    --gold:#9a6a1f;
+    --gold-soft:#f2e6ce;
+    --red:#a23d3d;
+    --red-soft:#f5dede;
+    --green:#1e6b4e;
+    --green-soft:#dcece2;
+    --radius:14px;
+    --radius-sm:9px;
+    --shadow:0 1px 0 rgba(24,35,44,.04), 0 14px 32px -26px rgba(24,35,44,.45);
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    background-color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(24,35,44,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24,35,44,.03) 1px, transparent 1px);
+    background-size:32px 32px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 55%);
+  }
+  a{color:inherit}
+  button,input{font:inherit}
+  button{color:inherit}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .skip-link{
+    position:absolute;left:12px;top:-60px;z-index:50;
+    background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;
+    text-decoration:none;transition:top .15s ease;
+  }
+  .skip-link:focus{top:12px}
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(244,240,230,.94);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(10px);
+  }
+  .topbar-inner{
+    max-width:1180px;margin:0 auto;padding:13px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{
+    width:46px;height:46px;border-radius:12px;
+    display:grid;place-items:center;
+    background:var(--accent);color:#fffdf8;
+    font-family:var(--serif);font-size:15px;letter-spacing:.02em;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  }
+  .brand-title{display:block;font-family:var(--serif);font-size:19px;line-height:1.05}
+  .brand-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .nav{display:flex;gap:4px;align-items:center}
+  .nav a{
+    padding:8px 13px;border-radius:999px;text-decoration:none;
+    color:var(--ink-2);font-size:14px;font-weight:650;
+  }
+  .nav a:hover{background:var(--paper-2)}
+  .nav a[aria-current="page"]{background:var(--accent);color:#fff}
+  .main{max-width:1180px;margin:0 auto;padding:38px 24px 64px;outline:none}
+  .footer{
+    max-width:1180px;margin:0 auto;padding:0 24px 38px;
+    color:var(--muted);font-size:12.5px;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    margin:0 0 16px;color:var(--accent);font-size:13px;font-weight:750;
+  }
+  .kicker::before{content:"";width:22px;height:2px;background:var(--accent)}
+  .hero{
+    display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);
+    gap:48px;align-items:center;padding:46px 0 42px;border-bottom:1px solid var(--line);
+  }
+  .hero h1{font-size:clamp(2.35rem,5.2vw,4.2rem);line-height:1.01;margin:0 0 20px}
+  .lead{max-width:58ch;margin:0 0 26px;font-size:17px;color:var(--ink-2)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;padding:10px 18px;border-radius:10px;
+    border:1px solid var(--line-strong);background:var(--paper-2);
+    color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;
+    cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:600}
+  .btn.ghost:hover{background:var(--paper-2);color:var(--accent)}
+  .btn.danger{border-color:#d9b5b5;color:var(--red);background:var(--card)}
+  .btn.danger:hover{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .progress-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .section-label{margin:0 0 14px;font-size:12px;font-weight:750;color:var(--muted)}
+  .ring{
+    width:132px;height:132px;border-radius:50%;position:relative;
+    display:grid;place-items:center;margin-bottom:16px;
+    background:conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0);
+  }
+  .ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--card)}
+  .ring span{position:relative;font-family:var(--serif);font-size:30px;font-weight:600}
+  .progress-caption{margin:3px 0;font-size:13px;color:var(--muted)}
+  .progress-caption strong{color:var(--ink);font-weight:750}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:40px 0 18px}
+  .section-head h2{font-size:clamp(1.65rem,3vw,2.25rem);margin:0}
+  .section-head p{margin:0;color:var(--muted);font-size:13.5px}
+  .subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:13px}
+  .subject-card{
+    position:relative;overflow:hidden;display:flex;flex-direction:column;gap:9px;
+    padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  }
+  .subject-card::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);
+    transform:scaleY(0);transform-origin:top;transition:transform .18s ease;
+  }
+  .subject-card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+  .subject-card:hover::after{transform:scaleY(1)}
+  .subject-badge{
+    width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.02em;
+  }
+  .subject-name{font-family:var(--serif);font-size:19px;line-height:1.22}
+  .subject-meta{font-size:12.5px;color:var(--muted)}
+  .subject-progress{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:12px;color:var(--muted)}
+  .bar{flex:1;height:5px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .page-head{padding:8px 0 24px;border-bottom:1px solid var(--line)}
+  .back{display:inline-block;margin-bottom:15px;color:var(--muted);font-size:13px;text-decoration:none}
+  .back:hover{color:var(--accent)}
+  .page-head h1{font-size:clamp(2rem,4vw,3.15rem);margin:0 0 8px}
+  .page-meta{margin:0;color:var(--muted);font-size:14px}
+  .page-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .mini-line{margin:14px 0 0;color:var(--muted);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 6px;overflow:visible}
+  .chip{
+    flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+    background:var(--paper-2);color:var(--ink-2);font-size:13px;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .task-list{display:grid;gap:8px;margin-top:14px}
+  .task-row{
+    display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:14px;align-items:center;
+    padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+    text-decoration:none;transition:border-color .15s ease,transform .15s ease;
+  }
+  .task-row:hover{border-color:var(--accent);transform:translateX(2px)}
+  .status-dot{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+  .status-dot.correct{background:var(--green)}
+  .status-dot.wrong{background:var(--red)}
+  .task-topic{display:block;font-size:11px;font-weight:750;color:var(--muted)}
+  .task-question{display:block;margin-top:2px;font-size:14.5px;line-height:1.35}
+  .task-type{font-size:12px;color:var(--muted);white-space:nowrap}
+  .empty{padding:30px;border:1px dashed var(--line-strong);border-radius:12px;text-align:center;color:var(--muted)}
+  .task-wrap{max-width:860px;margin:0 auto}
+  .task-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);
+  }
+  .task-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .pill{
+    display:inline-flex;padding:4px 9px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:750;
+  }
+  .pill.subtle{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+  .level{
+    display:inline-flex;padding:3px 8px;border-radius:999px;
+    font-size:10.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+  }
+  .level-1{background:var(--green-soft);color:var(--green)}
+  .level-2{background:var(--gold-soft);color:var(--gold)}
+  .level-3{background:var(--red-soft);color:var(--red)}
+  .task-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .question{
+    margin:0 0 20px;font-size:clamp(1.38rem,2.7vw,1.9rem);
+    line-height:1.3;white-space:pre-line;
+  }
+  .prior{margin:-4px 0 18px;padding:9px 12px;border-left:3px solid var(--gold);background:var(--gold-soft);font-size:13px;color:var(--ink-2)}
+  .options{display:grid;gap:9px;margin:0 0 18px}
+  .option{
+    display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 14px;
+    border:1px solid var(--line);border-radius:10px;background:var(--paper-2);
+    text-align:left;font-size:15px;line-height:1.45;cursor:pointer;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .option:hover{border-color:var(--accent)}
+  .option[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .option.correct{border-color:var(--green);background:var(--green-soft)}
+  .option.wrong{border-color:var(--red);background:var(--red-soft)}
+  .option-letter{
+    flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:7px;
+    border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:800;
+  }
+  .input-row{display:flex;gap:10px;margin:0 0 18px}
+  .input{
+    flex:1;min-height:48px;padding:10px 14px;border:1px solid var(--line-strong);
+    border-radius:10px;background:var(--paper-2);font-size:16px;
+  }
+  .input:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  #after-actions{margin-top:14px}
+  .result{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2)}
+  .result.correct{border-color:#b9d8c6;background:var(--green-soft)}
+  .result.wrong{border-color:#e3bcbc;background:var(--red-soft)}
+  .result.skipped{border-color:#e0cfae;background:var(--gold-soft)}
+  .result h2{margin:0 0 7px;font-size:20px}
+  .result p{margin:0;white-space:pre-line}
+  .result .result-phrase{margin:0 0 9px;color:var(--ink-2);font-size:14px}
+  .result .answer-line{margin-bottom:9px;font-weight:750}
+  .hint{
+    margin-top:16px;padding:12px 14px;border-left:3px solid var(--gold);
+    border-radius:0 8px 8px 0;background:var(--gold-soft);
+    font-size:14px;white-space:pre-line;
+  }
+  .guide{margin:18px 0 22px;padding-top:16px;border-top:1px solid var(--line)}
+  .guide summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:750}
+  .guide-body{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+  .guide-body ol{margin:0 0 16px;padding-left:20px;display:grid;gap:6px}
+  .example{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+  .example .label{margin:0 0 6px;color:var(--accent);font-size:11px;font-weight:800}
+  .example .q{margin:0 0 8px;font-weight:700;white-space:pre-line}
+  .example .a{margin:5px 0;font-size:14px;line-height:1.5;white-space:pre-line;color:var(--ink-2)}
+  .theory-list{display:grid;gap:10px;margin-top:22px}
+  .theory-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+  .theory-item summary{padding:14px 0;cursor:pointer;font-family:var(--serif);font-size:18px}
+  .theory-item div{padding:0 0 16px;color:var(--ink-2);font-size:14.5px;line-height:1.65;white-space:pre-line}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 30px}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .stat-label{display:block;color:var(--muted);font-size:12px}
+  .stat-value{display:block;margin-top:3px;font-family:var(--serif);font-size:32px;font-variant-numeric:tabular-nums}
+  .subhead{font-size:1.55rem;margin:30px 0 12px}
+  .stat-table{display:grid;gap:0}
+  .stat-row{
+    display:grid;grid-template-columns:minmax(160px,1fr) 2fr auto;gap:16px;align-items:center;
+    padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .stat-row .bar{height:6px}
+  .stat-row .num{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+  .reset-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+  .reset-note{margin:0;color:var(--red);font-size:13px}
+  .builder{display:grid;gap:16px;max-width:860px;margin-top:22px}
+  .builder-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .builder-group{margin-bottom:20px}
+  .builder-group:last-child{margin-bottom:0}
+  .builder-group h2{font-family:var(--sans);font-size:13px;font-weight:750;color:var(--muted);margin:0 0 8px}
+  .select{
+    width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line-strong);
+    border-radius:10px;background:var(--paper-2);font:inherit;font-size:15px;color:var(--ink);
+  }
+  .builder-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .builder-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+  .builder-summary{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;
+    padding-top:16px;border-top:1px solid var(--line);margin-top:4px;
+  }
+  .builder-summary strong{font-family:var(--serif);font-size:18px}
+  .resume-banner{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+    padding:14px 16px;border:1px solid var(--accent);background:var(--accent-soft);
+    border-radius:10px;
+  }
+  .resume-banner p{margin:0;flex:1;min-width:220px;font-size:14px}
+  .variant-head{
+    display:flex;justify-content:space-between;gap:18px;align-items:flex-start;
+    padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px;
+  }
+  .variant-head h1{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:0 0 6px}
+  .variant-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .timer{
+    padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+    font-family:var(--mono);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .variant-shell{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+  .variant-main{min-width:0}
+  .variant-progress{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:8px}
+  .variant-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);
+  }
+  .variant-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  .answer-sheet{
+    position:sticky;top:84px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px;
+  }
+  .sheet-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+  .sheet-btn{
+    min-height:34px;aspect-ratio:1;border:1px solid var(--line);border-radius:7px;
+    background:var(--paper-2);font-size:12px;font-weight:750;cursor:pointer;
+  }
+  .sheet-btn:hover{border-color:var(--accent)}
+  .sheet-btn.answered{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .sheet-btn.current{outline:3px solid var(--accent);outline-offset:1px}
+  .sheet-note{color:var(--muted);font-size:12px;margin:8px 0 0}
+  .finish-warning{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    margin:0 0 16px;padding:12px 14px;border:1px solid var(--gold);
+    background:var(--gold-soft);border-radius:10px;font-size:14px;
+  }
+  .finish-warning p{margin:0;flex:1;min-width:200px}
+  .score-card{
+    display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin:22px 0;
+  }
+  .score-big{font-family:var(--serif);font-size:clamp(3rem,8vw,5rem);line-height:1;font-variant-numeric:tabular-nums}
+  .score-big small{font-size:.35em;color:var(--muted);font-weight:500}
+  .score-meta p{margin:3px 0;color:var(--muted);font-size:14px}
+  .score-verdict{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.9rem);margin:0 0 6px;color:var(--ink)}
+  .result-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+  .review-list{display:grid;gap:12px}
+  .review-item{padding:16px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;background:var(--card)}
+  .review-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;color:var(--muted);font-size:12px}
+  .review-q{margin:0 0 10px;font-weight:700;white-space:pre-line}
+  .review-line{margin:4px 0;font-size:14px}
+  .review-line span{color:var(--muted)}
+  .review-explanation{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55;color:var(--ink-2);white-space:pre-line}
+  .review-link{display:inline-block;margin-top:10px;color:var(--accent);font-size:13px;font-weight:750;text-decoration:none}
+  .review-link:hover{text-decoration:underline}
+  .review-correct summary{cursor:pointer;margin:20px 0 10px;color:var(--accent);font-size:14px;font-weight:750}
+  .review-correct ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:14px}
+  .review-correct li{margin:6px 0}
+  .variant-history{display:grid;gap:0;margin-top:12px}
+  .history-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .history-row .muted{color:var(--muted);font-size:12px}
+  .history-row .score{font-variant-numeric:tabular-nums;font-weight:750;white-space:nowrap}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  @media (max-width:840px){
+    .hero{grid-template-columns:1fr;gap:28px;padding:30px 0 32px}
+    .progress-card{max-width:420px}
+    .main{padding:26px 16px 48px}
+    .footer{padding:0 16px 28px}
+    .topbar-inner{padding:10px 16px}
+    .brand-sub{display:none}
+    .task-row{grid-template-columns:12px minmax(0,1fr) auto}
+    .task-type{display:none}
+    .stat-row{grid-template-columns:1fr auto;gap:8px}
+    .stat-row .bar{grid-column:1/-1}
+    .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+    .variant-shell{grid-template-columns:1fr}
+    .answer-sheet{position:static}
+    .variant-head{display:block}
+    .variant-status{margin-top:12px}
+    .score-card{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .nav a{padding:8px 9px;font-size:13px}
+    .brand-title{font-size:17px}
+    .hero-actions .btn{width:100%}
+    .option{padding:11px}
+    .question{font-size:1.3rem}
+    .section-head{display:block}
+    .section-head p{margin-top:4px}
+    .progress-card{display:none}
+    .sheet-grid{grid-template-columns:repeat(6,1fr)}
+    .history-row{grid-template-columns:1fr auto}
+  }
+  @media (max-width:430px){
+    .brand-text{display:none}
+    .topbar-inner{gap:8px}
+    .nav{gap:2px}
+    .nav a{padding:7px 7px;font-size:12px}
+    .brand-mark{width:42px;height:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">ЕГЭ</span>
+      <span class="brand-text">
+        <span class="brand-title">Тренажёр</span>
+        <span class="brand-sub">подготовка к ЕГЭ</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#/" data-nav="home">Предметы</a>
+      <a href="#/variant" data-nav="variant">Вариант</a>
+      <a href="#/stats" data-nav="stats">Статистика</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="main" tabindex="-1">
+  <noscript>
+    <h1>ЕГЭ-тренажёр</h1>
+    <p>Для работы интерактивного тренажёра включите JavaScript в браузере.</p>
+  </noscript>
+</main>
+
+<footer class="footer">
+  <p>Данные прогресса остаются в этом браузере. Задания составлены в формате ЕГЭ для тренировки и не являются официальными материалами ФИПИ.</p>
+</footer>
+
+<script>window.__EGE_DATA__ = {"subjects":[{"key":"russian","title":"Русский язык","short":"РЯ","topics":["Орфоэпия","Паронимы","Правописание Н и НН","Пунктуация","Слитное и раздельное написание","Лексика","Грамматические нормы","Чередующиеся гласные","Средства выразительности","Правописание мягкого знака"],"tasks":[{"id":"rus-orthoepy-1","topic":"Орфоэпия","type":"choice","difficulty":1,"question":"В каком слове ударение падает на первый слог?","answer":"свёкла","explanation":"Правильно: свЁкла — ударение на первый слог. В остальных словах ударение падает на последний слог: цемЕнт, квартАл, магазИн.","hint":"Проверьте слова по орфоэпическому минимуму: цемЕнт, квартАл, магазИн.","options":["цемент","квартал","свёкла","магазин"]},{"id":"rus-paronym-1","topic":"Паронимы","type":"choice","difficulty":2,"question":"В каком предложении вместо слова «эффектный» нужно употребить «эффективный»?","answer":"Эффектный метод лечения дал хорошие результаты.","explanation":"Эффектный — внешне впечатляющий, эффективный — результативный. Метод лечения даёт результат, поэтому он эффективный.","hint":"Эффектный — производящий впечатление. Эффективный — дающий результат, действенный.","options":["На сцене появился эффектный молодой человек.","Эффектный метод лечения дал хорошие результаты.","Она произвела эффектное впечатление.","Эффектный костюм привлекал всеобщее внимание."]},{"id":"rus-nn-1","topic":"Правописание Н и НН","type":"choice","difficulty":3,"question":"В каком слове на месте пропуска пишется одна буква Н?","answer":"гружё..ый вагон","explanation":"Гружёный — отглагольное прилагательное без приставки и зависимых слов, пишется с одной Н. Решённая (совершенный вид), жаренный в масле (зависимое слово), нечаянный (исключение) — с двумя Н.","hint":"Одна Н — в отглагольном прилагательном без приставки и зависимых слов. НН — при приставке, зависимом слове или в исключении.","options":["решё..ая задача","жаре..ый в масле картофель","гружё..ый вагон","нечая..ый поступок"]},{"id":"rus-punct-1","topic":"Пунктуация","type":"choice","difficulty":2,"question":"В каком предложении нужно поставить одну запятую?","answer":"Ветер стих и на море установилась тишина.","explanation":"В первом предложении две основы: ветер стих и тишина установилась. Это сложносочинённое предложение, запятая перед «и» нужна. В остальных «и» соединяет однородные члены.","hint":"Посчитайте грамматические основы. Запятая нужна на границе двух частей сложного предложения.","options":["Ветер стих и на море установилась тишина.","Он открыл дверь и вошёл в комнату.","Мы долго шли по лесу и вышли к реке.","Солнце светило ярко и весело."]},{"id":"rus-ne-1","topic":"Слитное и раздельное написание","type":"choice","difficulty":3,"question":"В каком предложении НЕ со словом пишется слитно?","answer":"(Не)прочитанная книга лежала на столе.","explanation":"Непрочитанная — полное причастие без зависимых слов и противопоставления, пишется слитно. Работа не закончена (краткое причастие), не закончив (деепричастие), вовсе не интересный (усилитель) — раздельно.","hint":"Слитно — полное причастие без зависимых слов и противопоставления. Раздельно — краткое причастие, деепричастие, усилители «вовсе», «отнюдь».","options":["Работа (не)закончена.","(Не)прочитанная книга лежала на столе.","(Не)закончив работу, он ушёл.","Это вовсе (не)интересный фильм."]},{"id":"rus-mean-1","topic":"Лексика","type":"choice","difficulty":1,"question":"В каком словосочетании слово «золотой» употреблено в переносном значении?","answer":"золотые руки","explanation":"Золотые руки — переносное значение: умелые, мастеровитые. В остальных словосочетаниях «золотой» означает сделанный из золота или содержащий золото.","hint":"Прямое значение связано с драгоценным металлом. Подумайте, где речь идёт о качестве человека.","options":["золотое кольцо","золотая монета","золотые руки","золотой песок"]},{"id":"rus-grammar-1","topic":"Грамматические нормы","type":"choice","difficulty":1,"question":"Укажите пример с ошибкой в образовании формы слова.","answer":"двое подруг","explanation":"Собирательное числительное «двое» не употребляется с существительными женского рода. Правильно: две подруги. Остальные формы образованы верно.","hint":"Собирательные числительные «двое», «трое» сочетаются с существительными мужского рода и детёнышами животных.","options":["более красивый","двое подруг","поезжайте","в двухстах метрах"]},{"id":"rus-chered-1","topic":"Чередующиеся гласные","type":"choice","difficulty":2,"question":"Укажите слово с чередующейся гласной в корне.","answer":"замирать","explanation":"Замирать — корень с чередованием -мир-/-мер- (замирать — замереть). В остальных словах гласная проверяемая: мирный — мир, примерять — мерить, миролюбивый — мир.","hint":"Ищите корень с чередованием -мир-/-мер-: написание зависит от суффикса -а-.","options":["замирать","мирный","примерять платье","миролюбивый"]},{"id":"rus-vyraz-1","topic":"Средства выразительности","type":"choice","difficulty":1,"question":"Какое средство выразительности использовано: «Ветер уснул, и море затихло»?","answer":"олицетворение","explanation":"Ветер уснул — олицетворение: неживому предмету приписывается действие живого существа. Эпитет — образное определение, метафора — скрытое сравнение, гипербола — преувеличение.","hint":"Неживой предмет наделяется действием, свойственным живому существу.","options":["эпитет","метафора","олицетворение","гипербола"]},{"id":"rus-paronym-2","topic":"Паронимы","type":"choice","difficulty":1,"question":"В каком предложении допущена ошибка в употреблении слов «надеть» и «одеть»?","answer":"Он одел пальто и вышел.","explanation":"Правильно: он надел пальто. Глагол «одеть» требует одушевлённого объекта: одеть ребёнка. Надеть очки, надеть платок — верно.","hint":"Надеть можно что-то на себя, а одеть — кого-то другого.","options":["Он надел пальто и вышел.","Она надела очки.","Он одел пальто и вышел.","Бабушка надела платок."]},{"id":"rus-orthoepy-2","topic":"Орфоэпия","type":"choice","difficulty":1,"question":"В каком слове ударение падает на второй слог?","answer":"звонит","explanation":"ЗвонИт — ударение на второй слог. В остальных словах ударение на первом слоге: кУхонный, тОрты, шАрфы.","hint":"Проверьте каждое слово: кУхонный, тОрты, шАрфы, звонИт.","options":["кухонный","торты","шарфы","звонит"]},{"id":"rus-grammar-2","topic":"Грамматические нормы","type":"choice","difficulty":2,"question":"В каком словосочетании допущена грамматическая ошибка?","answer":"вопреки прогноза","explanation":"Правильно: вопреки прогнозу (дательный падеж). Формы «согласно приказу», «по окончании школы», «благодаря поддержке» образованы верно.","hint":"Предлоги «согласно», «благодаря», «вопреки» требуют дательного падежа.","options":["согласно приказу","по окончании школы","благодаря поддержке","вопреки прогноза"]},{"id":"rus-soft-1","topic":"Правописание мягкого знака","type":"choice","difficulty":1,"question":"В каком слове на месте пропуска пишется мягкий знак?","answer":"береч..","explanation":"Беречь — глагол на -чь, мягкий знак пишется. Мяч (мужской род, 2-е склонение), много туч (родительный падеж множественного числа), он трудится (что делает?) — без мягкого знака.","hint":"Мягкий знак пишется у глаголов на -чь и в форме 2-го лица единственного числа. Проверьте род и падеж существительных.","options":["мяч..","много туч..","он трудит..ся","береч.."]}],"theory":[{"topic":"Орфоэпия","text":"Заучивайте ударения группами: звонИт, позвонИт (звОнит — ошибка); красИвее, красИвый; тОрты, бАнты, шАрфы; договОр, каталОг, квартАл; цемЕнт, магазИн, досУг; свЁкла, щавЕль. В глаголах на -ить ударение часто падает на окончание: звонИт, включИт, вручИт."},{"topic":"Паронимы","text":"Эффектный — производящий впечатление, эффективный — дающий результат. Надеть — на себя, одеть — кого-то. Абонент — тот, кто пользуется, абонемент — документ. Экономичный — выгодный, экономический — относящийся к экономике. Если речь о результате, выбирайте «эффективный», о впечатлении — «эффектный»."},{"topic":"Правописание Н и НН","text":"НН пишется в прилагательных с суффиксами -онн-, -енн- (станционный, клюквенный) и в исключениях: стеклянный, оловянный, деревянный. Одна Н — в суффиксах -ан-, -ян-, -ин- (кожаный, серебряный, гусиный), кроме исключений. В причастиях НН — при приставке, зависимом слове или совершенном виде (решённая задача); одна Н — в отглагольных прилагательных (гружёный вагон)."},{"topic":"Пунктуация","text":"В сложносочинённом предложении запятая перед «и» нужна, если части имеют разные грамматические основы: «Ветер стих, и море успокоилось». Если «и» соединяет однородные сказуемые или дополнения, запятая не нужна. Причастный оборот после определяемого слова выделяется запятыми, перед ним — нет. Деепричастный оборот обособляется всегда."},{"topic":"НЕ с разными частями речи","text":"НЕ пишется слитно с полными причастиями без зависимых слов и противопоставления (непрочитанная книга), с прилагательными и существительными, если слово можно заменить синонимом (неинтересный = скучный). Раздельно — с краткими причастиями (работа не закончена), деепричастиями (не закончив), при противопоставлении с «а» и с усилителями «вовсе», «отнюдь», «далеко»."},{"topic":"Средства выразительности","text":"Эпитет — образное определение (золотая осень). Метафора — скрытое сравнение (золото волос). Олицетворение — неживому приписываются действия живого (ветер уснул). Гипербола — преувеличение (тысяча извинений). Сравнение — наличие сравнительных союзов как, будто, словно. Антитеза — противопоставление, анафора — единоначатие."}],"guide":{"steps":["Прочитайте задание и определите, какое правило проверяется: орфоэпия, орфография, пунктуация или грамматика.","Сформулируйте правило и примените его к каждому варианту.","Проверьте выбранный ответ, подставив его в условие."],"exampleProblem":"В каком слове ударение падает на первый слог: цемент, свёкла, квартал?","exampleSolution":"Свёкла — ударение на первый слог. В словах цемЕнт и квартАл ударение падает на второй слог.","videoUrl":""}},{"key":"math","title":"Математика (профиль)","short":"М","topics":["Производная","Логарифмы","Показательные уравнения","Вероятность","Тригонометрия","Планиметрия","Стереометрия","Текстовые задачи","Степени и корни"],"tasks":[{"id":"math-derivative-1","topic":"Производная","type":"input","difficulty":3,"question":"Прямая y = 5x + 8 параллельна касательной к графику функции y = x² + 7x − 9. Найдите абсциссу точки касания.","answer":"-1","explanation":"Угловой коэффициент касательной равен значению производной: (x² + 7x − 9)′ = 2x + 7. Из условия 2x + 7 = 5 получаем 2x = -2, то есть x = -1.","hint":"У параллельных прямых равны угловые коэффициенты. Угловой коэффициент касательной — это значение производной в точке касания.","options":[]},{"id":"math-log-1","topic":"Логарифмы","type":"input","difficulty":1,"question":"Найдите корень уравнения log₅(2x − 3) = 2.","answer":"14","explanation":"По определению логарифма 2x − 3 = 5² = 25. Тогда 2x = 28 и x = 14. Проверка: 2·14 − 3 = 25 > 0, корень подходит.","hint":"По определению логарифма logₐ b = c означает aᶜ = b. Не забудьте про условие 2x − 3 > 0.","options":[]},{"id":"math-pow-1","topic":"Показательные уравнения","type":"input","difficulty":2,"question":"Найдите корень уравнения (1/4)^(x − 2) = 16.","answer":"0","explanation":"Так как 1/4 = 4⁻¹, левая часть равна 4^(2 − x). Получаем 4^(2 − x) = 4², откуда 2 − x = 2 и x = 0.","hint":"Представьте обе части как степени числа 4: 1/4 = 4⁻¹, а 16 = 4².","options":[]},{"id":"math-prob-1","topic":"Вероятность","type":"input","difficulty":1,"question":"В коробке 12 красных и 8 синих ручек. Найдите вероятность того, что случайно выбранная ручка окажется синей.","answer":"0,4","explanation":"Всего ручек 12 + 8 = 20, синих 8. Вероятность равна 8/20 = 0,4.","hint":"Вероятность равна отношению числа благоприятных исходов к общему числу ручек.","options":[]},{"id":"math-trig-1","topic":"Тригонометрия","type":"input","difficulty":1,"question":"Найдите 3cos α, если sin α = 0,8 и α — острый угол.","answer":"1,8","explanation":"cos²α = 1 − sin²α = 1 − 0,64 = 0,36. Угол острый, поэтому cos α = 0,6. Тогда 3cos α = 1,8.","hint":"Используйте основное тригонометрическое тождество. Для острого угла косинус положителен.","options":[]},{"id":"math-plan-1","topic":"Планиметрия","type":"input","difficulty":1,"question":"Катеты прямоугольного треугольника равны 7 и 24. Найдите радиус описанной около него окружности.","answer":"12,5","explanation":"Гипотенуза по теореме Пифагора: √(7² + 24²) = √625 = 25. Радиус описанной окружности равен 25/2 = 12,5.","hint":"Радиус описанной окружности прямоугольного треугольника равен половине гипотенузы.","options":[]},{"id":"math-stereo-1","topic":"Стереометрия","type":"input","difficulty":2,"question":"Объём цилиндра равен 180π, а радиус основания равен 6. Найдите высоту цилиндра.","answer":"5","explanation":"Подставляем данные: 180π = π·6²·h, то есть 180 = 36h. Отсюда h = 5.","hint":"Объём цилиндра: V = πr²h.","options":[]},{"id":"math-text-1","topic":"Текстовые задачи","type":"input","difficulty":2,"question":"Велосипедист проехал 30 км со скоростью 15 км/ч и вернулся обратно со скоростью 10 км/ч. Найдите среднюю скорость на всём пути. Ответ дайте в км/ч.","answer":"12","explanation":"Туда велосипедист ехал 30/15 = 2 ч, обратно 30/10 = 3 ч. Общий путь 60 км, общее время 5 ч. Средняя скорость 60/5 = 12 км/ч.","hint":"Средняя скорость — это весь путь, делённый на всё время, а не среднее арифметическое скоростей.","options":[]},{"id":"math-exp-1","topic":"Показательные уравнения","type":"input","difficulty":2,"question":"Найдите корень уравнения 3^(x + 2) − 3^x = 72.","answer":"2","explanation":"3^(x + 2) = 9·3^x, поэтому 9·3^x − 3^x = 8·3^x = 72. Отсюда 3^x = 9 и x = 2.","hint":"Вынесите 3^x за скобки: 3^(x + 2) = 9·3^x.","options":[]},{"id":"math-extremum-1","topic":"Производная","type":"input","difficulty":3,"question":"Найдите точку минимума функции y = x³ − 3x² − 9x + 5.","answer":"3","explanation":"y′ = 3x² − 6x − 9 = 3(x − 3)(x + 1). Производная меняет знак с минуса на плюс при переходе через x = 3, значит это точка минимума.","hint":"Найдите производную, приравняйте её к нулю и проверьте смену знака.","options":[]},{"id":"math-prob-2","topic":"Вероятность","type":"input","difficulty":2,"question":"Монету бросают три раза. Найдите вероятность того, что орёл выпадет ровно два раза.","answer":"0,375","explanation":"Всего 8 исходов. Ровно два орла: ООР, ОРО, РОО — три исхода. Вероятность равна 3/8 = 0,375.","hint":"Всего 2³ = 8 равновозможных исходов. Выпишите те, где ровно два орла.","options":[]},{"id":"math-root-1","topic":"Степени и корни","type":"input","difficulty":1,"question":"Найдите значение выражения (√18 − √8)·√2.","answer":"2","explanation":"√18 = 3√2, √8 = 2√2. Тогда (3√2 − 2√2)·√2 = √2·√2 = 2.","hint":"Вынесите общий множитель из корней: √18 = 3√2, √8 = 2√2.","options":[]},{"id":"math-trig-2","topic":"Тригонометрия","type":"input","difficulty":1,"question":"Найдите tg α, если cos α = 0,8 и α — острый угол.","answer":"0,75","explanation":"sin²α = 1 − 0,64 = 0,36, угол острый, поэтому sin α = 0,6. Тогда tg α = 0,6/0,8 = 0,75.","hint":"Сначала найдите sin α через основное тождество, затем tg α = sin α / cos α.","options":[]},{"id":"math-stereo-2","topic":"Стереометрия","type":"input","difficulty":1,"question":"Площадь поверхности куба равна 96. Найдите его объём.","answer":"64","explanation":"Из 6a² = 96 получаем a² = 16 и a = 4. Тогда V = 4³ = 64.","hint":"Площадь поверхности куба: S = 6a², объём: V = a³.","options":[]},{"id":"math-plan-2","topic":"Планиметрия","type":"input","difficulty":2,"question":"В равнобедренном треугольнике боковая сторона равна 13, а основание равно 10. Найдите площадь треугольника.","answer":"60","explanation":"Высота к основанию: √(13² − 5²) = √144 = 12. Площадь равна половине произведения основания на высоту: 0,5·10·12 = 60.","hint":"Проведите высоту к основанию: она делит его пополам. Найдите высоту по теореме Пифагора.","options":[]},{"id":"math-max-1","topic":"Производная","type":"input","difficulty":3,"question":"Найдите наибольшее значение функции y = x³ − 3x² + 2 на отрезке [-1; 1].","answer":"2","explanation":"y′ = 3x² − 6x = 3x(x − 2). На отрезке [-1; 1] критическая точка только x = 0. Сравниваем: y(-1) = -2, y(0) = 2, y(1) = 0. Наибольшее значение равно 2.","hint":"Найдите критические точки на отрезке и сравните значения функции в них и на концах отрезка.","options":[]},{"id":"math-percent-1","topic":"Текстовые задачи","type":"input","difficulty":1,"question":"Товар стоил 2500 рублей. Цену снизили на 20%. Сколько рублей стал стоить товар?","answer":"2000","explanation":"Новая цена равна 2500·0,8 = 2000 рублей.","hint":"После снижения на 20% новая цена составляет 80% от старой.","options":[]},{"id":"math-log-2","topic":"Логарифмы","type":"input","difficulty":2,"question":"Найдите значение выражения 5^(log₅ 7 + 2).","answer":"175","explanation":"5^(log₅ 7 + 2) = 5^(log₅ 7)·5² = 7·25 = 175.","hint":"Используйте свойство степени a^(x + y) = a^x·a^y и основное логарифмическое тождество.","options":[]}],"theory":[{"topic":"Производная","text":"Производная — скорость изменения функции. Геометрический смысл: f′(x₀) равно угловому коэффициенту касательной. Таблица: (xⁿ)′ = n·xⁿ⁻¹, (sin x)′ = cos x, (cos x)′ = −sin x, (eˣ)′ = eˣ, (ln x)′ = 1/x. В точке экстремума f′(x) = 0 или не существует. Если производная меняет знак с плюса на минус — максимум, с минуса на плюс — минимум. На отрезке наибольшее и наименьшее значения ищут среди критических точек и концов отрезка."},{"topic":"Логарифмы","text":"logₐ b = c означает aᶜ = b, причём a > 0, a ≠ 1, b > 0. Основное тождество: a^(logₐ b) = b. Свойства: logₐ(xy) = logₐ x + logₐ y; logₐ(x/y) = logₐ x − logₐ y; logₐ xⁿ = n·logₐ x. Переход к новому основанию: logₐ b = log_c b / log_c a. После решения логарифмического уравнения обязательна проверка: выражение под логарифмом должно быть положительным."},{"topic":"Показательные уравнения","text":"Если aˣ = aʸ при a > 0 и a ≠ 1, то x = y. Степени приводят к одному основанию: 8 = 2³, 1/4 = 2⁻², 16 = 2⁴. Заменой t = aˣ уравнение сводят к квадратному, помня, что t > 0. В неравенствах учитывают основание: при a > 1 знак неравенства сохраняется, при 0 < a < 1 — меняется на противоположный."},{"topic":"Вероятность","text":"Вероятность события P = m/n, где m — число благоприятных исходов, n — число равновозможных. Для независимых событий P(A и B) = P(A)·P(B). Противоположное событие: P(не A) = 1 − P(A). В задачах с кубиком удобно выписывать все исходы таблицей, с монетами — считать 2ⁿ равновозможных серий."},{"topic":"Тригонометрия","text":"Основное тождество: sin²x + cos²x = 1. Отсюда sin x = ±√(1 − cos²x), знак выбирается по четверти. tg x = sin x / cos x. Формулы двойного угла: sin 2x = 2 sin x cos x, cos 2x = cos²x − sin²x. Значения: sin 30° = 1/2, cos 30° = √3/2, tg 45° = 1."},{"topic":"Планиметрия и стереометрия","text":"Площадь треугольника S = ½ah; прямоугольного — ½ab; по формуле Герона S = √(p(p−a)(p−b)(p−c)), где p — полупериметр. В прямоугольном треугольнике медиана к гипотенузе равна её половине и совпадает с радиусом описанной окружности. Объёмы: призма V = S·h, пирамида V = ⅓S·h, цилиндр V = πr²h, конус V = ⅓πr²h, шар V = 4/3πr³."},{"topic":"Текстовые задачи и проценты","text":"Процент — сотая часть числа. Чтобы найти p% от числа, умножьте его на p/100. После повышения на 20% цена равна 1,2 от исходной, после снижения на 20% — 0,8. Средняя скорость на всём пути — весь путь, делённый на всё время, а не среднее арифметическое скоростей."}],"guide":{"steps":["Выпишите данные и обозначьте искомую величину.","Выберите формулу или уравнение, связывающее данные с искомым.","Решите уравнение и проверьте ответ подстановкой."],"exampleProblem":"Решите уравнение 2x + 3 = 11.","exampleSolution":"2x = 11 − 3 = 8, x = 4. Проверка: 2·4 + 3 = 11.","videoUrl":""}},{"key":"math_base","title":"Математика (база)","short":"МБ","topics":["Арифметика и проценты","Пропорции и текстовые задачи","Геометрия","Статистика","Уравнения","Вероятность"],"tasks":[{"id":"mb-arith-1","topic":"Арифметика и проценты","type":"input","difficulty":1,"question":"Найдите значение выражения 2,5 · 4 − 3.","answer":"7","explanation":"2,5 · 4 = 10, затем 10 − 3 = 7.","hint":"Сначала выполните умножение, затем вычитание.","options":[]},{"id":"mb-percent-1","topic":"Арифметика и проценты","type":"input","difficulty":1,"question":"Найдите 15% от 800.","answer":"120","explanation":"800 · 0,15 = 120.","hint":"15% — это 0,15. Умножьте число на 0,15.","options":[]},{"id":"mb-prop-1","topic":"Пропорции и текстовые задачи","type":"input","difficulty":2,"question":"3 кг яблок стоят 240 рублей. Сколько рублей стоят 5 кг таких яблок?","answer":"400","explanation":"1 кг стоит 240/3 = 80 рублей. Тогда 5 кг стоят 80·5 = 400 рублей.","hint":"Сначала найдите стоимость 1 кг, затем умножьте на 5.","options":[]},{"id":"mb-geom-1","topic":"Геометрия","type":"input","difficulty":1,"question":"Длина прямоугольника равна 12, ширина — 5. Найдите его площадь.","answer":"60","explanation":"S = 12·5 = 60.","hint":"Площадь прямоугольника: S = a·b.","options":[]},{"id":"mb-mean-1","topic":"Статистика","type":"input","difficulty":1,"question":"Найдите среднее арифметическое чисел 4, 6, 8, 10.","answer":"7","explanation":"(4 + 6 + 8 + 10)/4 = 28/4 = 7.","hint":"Сложите числа и разделите на их количество.","options":[]},{"id":"mb-eq-1","topic":"Уравнения","type":"input","difficulty":1,"question":"Решите уравнение 3x − 7 = 11.","answer":"6","explanation":"3x = 11 + 7 = 18, откуда x = 18/3 = 6.","hint":"Перенесите −7 в правую часть, затем разделите обе части на 3.","options":[]},{"id":"mb-prob-1","topic":"Вероятность","type":"input","difficulty":1,"question":"В коробке 5 красных и 15 синих шаров. Найдите вероятность того, что случайно выбранный шар окажется синим.","answer":"0,75","explanation":"Вероятность равна 15/20 = 0,75.","hint":"Всего шаров 20, синих 15.","options":[]},{"id":"mb-speed-1","topic":"Пропорции и текстовые задачи","type":"input","difficulty":3,"question":"Автобус проехал 120 км за 2 часа. Найдите скорость автобуса. Ответ дайте в км/ч.","answer":"60","explanation":"120/2 = 60 км/ч.","hint":"Скорость — это путь, делённый на время.","options":[]}],"theory":[{"topic":"Арифметика и проценты","text":"Действия выполняются по порядку: сначала умножение и деление, затем сложение и вычитание. Процент — сотая часть числа: 15% = 0,15. Чтобы найти p% от числа, умножьте его на p/100. Чтобы найти число по его проценту, разделите известную часть на долю: если 20% равны 40, то всё число 40/0,2 = 200."},{"topic":"Уравнения и пропорции","text":"При переносе слагаемого через знак равенства его знак меняется. Обе части уравнения можно умножать и делить на одно и то же ненулевое число. В пропорции a/b = c/d произведение крайних членов равно произведению средних: ad = bc."},{"topic":"Геометрия","text":"Периметр прямоугольника P = 2(a + b), площадь S = ab. Площадь треугольника S = ½ah. Длина окружности C = 2πr, площадь круга S = πr². Сумма углов треугольника 180°, прямоугольника — 360°."},{"topic":"Вероятность и статистика","text":"Вероятность события P = m/n. Среднее арифметическое — сумма чисел, делённая на их количество. Медиана — число в середине упорядоченного ряда (или среднее двух средних). Мода — самое частое значение."}],"guide":{"steps":["Прочитайте условие и выпишите известные числа.","Определите, какое действие или формула нужны.","Выполните вычисления и проверьте результат обратным действием."],"exampleProblem":"Найдите 20% от 150.","exampleSolution":"20% — это 0,2. 150·0,2 = 30.","videoUrl":""}},{"key":"physics","title":"Физика","short":"Ф","topics":["Кинематика","Динамика","Энергия","Молекулярная физика","Термодинамика","Электричество","Магнетизм","Оптика","Колебания","Атомная физика","Давление"],"tasks":[{"id":"phys-kin-1","topic":"Кинематика","type":"input","difficulty":1,"question":"Автомобиль за 10 с увеличил скорость с 5 до 25 м/с. Найдите ускорение. Ответ дайте в м/с².","answer":"2","explanation":"a = (25 − 5)/10 = 20/10 = 2 м/с².","hint":"Ускорение — изменение скорости, делённое на время: a = (v − v₀)/t.","options":[]},{"id":"phys-dyn-1","topic":"Динамика","type":"input","difficulty":1,"question":"Тело массой 2 кг движется под действием силы 10 Н. Найдите ускорение. Ответ дайте в м/с².","answer":"5","explanation":"По второму закону Ньютона a = F/m = 10/2 = 5 м/с².","hint":"Второй закон Ньютона: F = ma.","options":[]},{"id":"phys-imp-1","topic":"Динамика","type":"input","difficulty":1,"question":"Импульс тела равен 4 кг·м/с, а скорость — 2 м/с. Найдите массу тела. Ответ дайте в кг.","answer":"2","explanation":"Из p = mv получаем m = p/v = 4/2 = 2 кг.","hint":"Импульс тела: p = mv.","options":[]},{"id":"phys-energy-1","topic":"Энергия","type":"input","difficulty":1,"question":"Тело массой 0,5 кг поднято на высоту 10 м. Найдите потенциальную энергию. g = 10 м/с². Ответ дайте в Дж.","answer":"50","explanation":"Eп = mgh = 0,5·10·10 = 50 Дж.","hint":"Потенциальная энергия в поле тяжести: Eп = mgh.","options":[]},{"id":"phys-temp-1","topic":"Молекулярная физика","type":"input","difficulty":1,"question":"Температура воздуха 27 °C. Выразите её в кельвинах.","answer":"300","explanation":"T = 27 + 273 = 300 К.","hint":"T = t + 273.","options":[]},{"id":"phys-gas-1","topic":"Молекулярная физика","type":"input","difficulty":3,"question":"При давлении 8,3·10⁵ Па и температуре 100 К газ занимает объём 0,001 м³. Найдите количество вещества. R = 8,3 Дж/(моль·К). Ответ дайте в молях.","answer":"1","explanation":"ν = pV/(RT) = (8,3·10⁵·0,001)/(8,3·100) = 830/830 = 1 моль.","hint":"Уравнение состояния идеального газа: pV = νRT.","options":[]},{"id":"phys-heat-1","topic":"Термодинамика","type":"input","difficulty":1,"question":"Сколько килоджоулей нужно, чтобы нагреть 2 кг воды на 10 °C? Удельная теплоёмкость воды 4200 Дж/(кг·°C).","answer":"84","explanation":"Q = cmΔt = 4200·2·10 = 84 000 Дж = 84 кДж.","hint":"Количество теплоты при нагревании: Q = cmΔt.","options":[]},{"id":"phys-ohm-1","topic":"Электричество","type":"input","difficulty":1,"question":"Сила тока в проводнике 2 А, сопротивление 10 Ом. Найдите напряжение. Ответ дайте в вольтах.","answer":"20","explanation":"U = IR = 2·10 = 20 В.","hint":"Закон Ома для участка цепи: U = IR.","options":[]},{"id":"phys-power-1","topic":"Электричество","type":"input","difficulty":1,"question":"Напряжение на резисторе 220 В, сопротивление 110 Ом. Найдите мощность. Ответ дайте в ваттах.","answer":"440","explanation":"P = U²/R = 220²/110 = 48 400/110 = 440 Вт.","hint":"Мощность через напряжение и сопротивление: P = U²/R.","options":[]},{"id":"phys-amp-1","topic":"Магнетизм","type":"input","difficulty":3,"question":"Проводник длиной 0,4 м с током 2 А находится в магнитном поле с индукцией 0,5 Тл перпендикулярно линиям поля. Найдите силу Ампера. Ответ дайте в ньютонах.","answer":"0,4","explanation":"F = BIL = 0,5·2·0,4 = 0,4 Н.","hint":"Сила Ампера: F = BIL sin α. Поле перпендикулярно проводнику, значит sin α = 1.","options":[]},{"id":"phys-opt-1","topic":"Оптика","type":"input","difficulty":1,"question":"Угол падения луча на плоское зеркало равен 30°. Чему равен угол отражения? Ответ дайте в градусах.","answer":"30","explanation":"По закону отражения угол отражения равен углу падения, то есть 30°.","hint":"Закон отражения: угол падения равен углу отражения.","options":[]},{"id":"phys-osc-1","topic":"Колебания","type":"input","difficulty":1,"question":"Период колебаний маятника 2 с. Найдите частоту колебаний. Ответ дайте в герцах.","answer":"0,5","explanation":"ν = 1/T = 1/2 = 0,5 Гц.","hint":"Частота и период связаны: ν = 1/T.","options":[]},{"id":"phys-atom-1","topic":"Атомная физика","type":"input","difficulty":1,"question":"Сколько протонов в ядре атома урана ²³⁵U?","answer":"92","explanation":"Уран имеет порядковый номер 92, значит в его ядре 92 протона (и 235 − 92 = 143 нейтрона).","hint":"Число протонов равно порядковому номеру элемента в таблице Менделеева.","options":[]},{"id":"phys-press-1","topic":"Давление","type":"input","difficulty":1,"question":"Сила 200 Н действует на площадь 0,5 м². Найдите давление. Ответ дайте в паскалях.","answer":"400","explanation":"p = F/S = 200/0,5 = 400 Па.","hint":"Давление — сила, делённая на площадь: p = F/S.","options":[]},{"id":"phys-kin-2","topic":"Кинематика","type":"input","difficulty":2,"question":"Тело свободно падает с высоты 20 м без начальной скорости. Найдите скорость у поверхности земли. g = 10 м/с². Ответ дайте в м/с.","answer":"20","explanation":"v = √(2gh) = √(2·10·20) = √400 = 20 м/с.","hint":"Используйте формулу v = √(2gh) или закон сохранения энергии.","options":[]}],"theory":[{"topic":"Кинематика","text":"Равноускоренное движение: v = v₀ + at, s = v₀t + at²/2, v² − v₀² = 2as. При свободном падении a = g ≈ 10 м/с², начальная скорость 0: v = gt, h = gt²/2, v = √(2gh). Средняя скорость при равномерном движении — весь путь на всё время."},{"topic":"Динамика и импульс","text":"Второй закон Ньютона: F = ma. Импульс p = mv, изменение импульса равно импульсу силы: Δp = FΔt. Импульс системы сохраняется при отсутствии внешних сил. Вес тела в покое P = mg; при движении по вертикали с ускорением a вес меняется: P = m(g ± a)."},{"topic":"Энергия","text":"Кинетическая энергия Eк = mv²/2, потенциальная в поле тяжести Eп = mgh. Закон сохранения: Eк + Eп = const при отсутствии трения. Работа A = F·s·cos α. Мощность N = A/t. При свободном падении потенциальная энергия переходит в кинетическую."},{"topic":"МКТ и термодинамика","text":"Уравнение состояния: pV = νRT, R = 8,3 Дж/(моль·К). T = t + 273. Количество теплоты: Q = cmΔt (нагрев), Q = λm (плавление), Q = Lm (парообразование), Q = qm (сгорание). Первый закон термодинамики: ΔU = Q − A. КПД тепловой машины: η = A/Q₁."},{"topic":"Электричество и магнетизм","text":"Закон Ома: I = U/R. Последовательно: R = R₁ + R₂, сила тока одинакова, напряжения складываются. Параллельно: 1/R = 1/R₁ + 1/R₂, напряжение одинаково, токи складываются. Мощность P = UI = I²R = U²/R. Сила Ампера F = BIL sin α, сила Лоренца F = qvB sin α. При α = 90° sin α = 1."},{"topic":"Оптика, колебания, атом","text":"Угол падения равен углу отражения. Период и частота: T = 1/ν. Длина волны λ = vT. Энергия фотона E = hν = hc/λ. Число протонов равно порядковому номеру элемента, число нейтронов — разности массового числа и заряда. Например, в ядре ²³⁵U 92 протона и 143 нейтрона."}],"guide":{"steps":["Переведите все величины в СИ и выпишите данные.","Выберите формулу, связывающую известные и искомые величины.","Подставьте числа и проверьте размерность ответа."],"exampleProblem":"Тело массой 2 кг движется под действием силы 10 Н. Найдите ускорение.","exampleSolution":"a = F/m = 10/2 = 5 м/с². Размерность совпадает.","videoUrl":""}},{"key":"chemistry","title":"Химия","short":"Х","topics":["Моль и молярная масса","Строение атома","Газы","Типы реакций","Формулы и названия"],"tasks":[{"id":"chem-molar-1","topic":"Моль и молярная масса","type":"input","difficulty":1,"question":"Чему равна молярная масса серной кислоты H₂SO₄? Ответ дайте в г/моль.","answer":"98","explanation":"M(H₂SO₄) = 2·1 + 32 + 4·16 = 98 г/моль.","hint":"Сложите атомные массы: 2·1 + 32 + 4·16.","options":[]},{"id":"chem-mol-1","topic":"Моль и молярная масса","type":"input","difficulty":1,"question":"Сколько молей содержится в 36 г воды? M(H₂O) = 18 г/моль.","answer":"2","explanation":"ν = 36/18 = 2 моль.","hint":"Количество вещества: ν = m/M.","options":[]},{"id":"chem-oxid-1","topic":"Строение атома","type":"input","difficulty":3,"question":"Определите степень окисления серы в H₂SO₄.","answer":"6","explanation":"2·(+1) + x + 4·(−2) = 0, откуда x = +6.","hint":"Водород +1, кислород −2. Сумма степеней окисления в молекуле равна нулю.","options":[]},{"id":"chem-gas-1","topic":"Газы","type":"input","difficulty":1,"question":"Какой объём при нормальных условиях занимает 1 моль газа? Ответ дайте в литрах.","answer":"22,4","explanation":"При нормальных условиях 1 моль любого газа занимает 22,4 л.","hint":"Это молярный объём газа при н.у.","options":[]},{"id":"chem-proton-1","topic":"Строение атома","type":"input","difficulty":1,"question":"Сколько протонов в ядре атома натрия?","answer":"11","explanation":"Натрий имеет порядковый номер 11, значит в его ядре 11 протонов.","hint":"Число протонов равно порядковому номеру элемента в таблице Менделеева.","options":[]},{"id":"chem-reaction-1","topic":"Типы реакций","type":"choice","difficulty":1,"question":"Какой газ выделяется при взаимодействии цинка с соляной кислотой?","answer":"водород","explanation":"Zn + 2HCl → ZnCl₂ + H₂↑. Выделяется водород.","hint":"Металл вытесняет водород из кислоты.","options":["водород","кислород","хлор","углекислый газ"]},{"id":"chem-type-1","topic":"Типы реакций","type":"choice","difficulty":2,"question":"К какому типу относится реакция NaOH + HCl → NaCl + H₂O?","answer":"обмена","explanation":"Это реакция обмена, частный случай — нейтрализация с образованием соли и воды.","hint":"Два сложных вещества обмениваются составными частями.","options":["соединения","разложения","замещения","обмена"]},{"id":"chem-formula-1","topic":"Формулы и названия","type":"choice","difficulty":1,"question":"Какая формула соответствует поваренной соли?","answer":"NaCl","explanation":"Поваренная соль — это хлорид натрия NaCl.","hint":"Поваренная соль — хлорид натрия.","options":["NaCl","KCl","Na₂CO₃","NaHCO₃"]}],"theory":[{"topic":"Моль и молярная масса","text":"Моль — количество вещества, содержащее 6,02·10²³ частиц. Молярная масса M численно равна относительной молекулярной массе и измеряется в г/моль. Количество вещества ν = m/M. Молярный объём газа при н.у. — 22,4 л/моль."},{"topic":"Строение атома","text":"Порядковый номер элемента равен числу протонов в ядре и числу электронов в нейтральном атоме. Массовое число = протоны + нейтроны. Электроны распределяются по энергетическим уровням; номер группы часто совпадает с числом внешних электронов."},{"topic":"Типы реакций","text":"Соединение: A + B → AB. Разложение: AB → A + B. Замещение: A + BC → AC + B. Обмен: AB + CD → AD + CB. Реакция кислоты и основания называется нейтрализацией и даёт соль и воду."},{"topic":"Кислоты, основания, соли","text":"Кислоты содержат ион водорода H⁺, основания — гидроксид-ион OH⁻. При нейтрализации образуются соль и вода. Индикаторы: лакмус краснеет в кислоте и синеет в щёлочи, фенолфталеин становится малиновым в щёлочи."}],"guide":{"steps":["Запишите уравнение реакции и расставьте коэффициенты.","Переведите массу или объём в количество вещества.","Используйте молярные соотношения и переведите результат обратно."],"exampleProblem":"Сколько молей содержится в 18 г воды?","exampleSolution":"M(H₂O) = 18 г/моль, ν = m/M = 18/18 = 1 моль.","videoUrl":""}},{"key":"informatics","title":"Информатика","short":"И","topics":["Количество информации","Системы счисления","Логика","Алгоритмы","Графы","Компьютерные сети","Программирование"],"tasks":[{"id":"inf-bits-1","topic":"Количество информации","type":"input","difficulty":1,"question":"Сообщение имеет объём 1/4 Кбайта. Сколько это бит?","answer":"2048","explanation":"1 Кбайт = 1024 байта = 8192 бита. Тогда 1/4 Кбайта = 8192/4 = 2048 бит.","hint":"Сначала переведите Кбайты в байты, затем в биты.","options":[]},{"id":"inf-base-1","topic":"Системы счисления","type":"input","difficulty":1,"question":"Переведите число 101101₂ в десятичную систему счисления.","answer":"45","explanation":"101101₂ = 1·32 + 0·16 + 1·8 + 1·4 + 0·2 + 1·1 = 32 + 8 + 4 + 1 = 45.","hint":"Суммируйте степени двойки, соответствующие единицам: 32 + 8 + 4 + 1.","options":[]},{"id":"inf-units-1","topic":"Системы счисления","type":"input","difficulty":1,"question":"Сколько единиц в двоичной записи числа 123?","answer":"6","explanation":"123 = 64 + 32 + 16 + 8 + 2 + 1 = 1111011₂. Значит, в двоичной записи 6 единиц.","hint":"Разложите 123 на степени двойки: 64 + 32 + 16 + 8 + 2 + 1.","options":[]},{"id":"inf-logic-1","topic":"Логика","type":"input","difficulty":2,"question":"Для какого наибольшего натурального числа x истинно высказывание: НЕ (x ≥ 20) И (x чётно)?","answer":"18","explanation":"НЕ (x ≥ 20) означает x < 20. Нужно наибольшее чётное натуральное число, меньшее 20. Это 18.","hint":"Инверсия меняет условие: НЕ (x ≥ 20) означает x < 20. Теперь ищите наибольшее чётное.","options":[]},{"id":"inf-loop-1","topic":"Алгоритмы","type":"input","difficulty":2,"question":"Чему равно значение s после выполнения фрагмента?\n\ns = 0\nдля i от 1 до 5:\n    s = s + i·i","answer":"55","explanation":"Просуммируем квадраты: 1² + 2² + 3² + 4² + 5² = 1 + 4 + 9 + 16 + 25 = 55.","hint":"Сложите квадраты чисел от 1 до 5: 1 + 4 + 9 + 16 + 25.","options":[]},{"id":"inf-graph-1","topic":"Графы","type":"input","difficulty":1,"question":"В полном графе 5 вершин. Сколько в нём рёбер?","answer":"10","explanation":"Число рёбер полного графа равно n(n − 1)/2. При n = 5 получаем 5·4/2 = 10.","hint":"Число рёбер полного графа: n·(n − 1)/2.","options":[]},{"id":"inf-enc-1","topic":"Количество информации","type":"input","difficulty":1,"question":"Каждый символ кодируется 16 битами. Текст содержит 100 символов. Сколько байт занимает текст?","answer":"200","explanation":"16 бит = 2 байта. Один символ занимает 2 байта, значит 100 символов занимают 200 байт.","hint":"Сначала узнайте, сколько байт приходится на один символ: 16 бит = 2 байта.","options":[]},{"id":"inf-net-1","topic":"Компьютерные сети","type":"input","difficulty":2,"question":"Сколько компьютеров можно адресовать в сети с маской 255.255.255.0, если адрес сети и широковещательный адрес не используются?","answer":"254","explanation":"Маска 255.255.255.0 оставляет 8 бит под адреса: 2⁸ = 256 адресов. Из них 2 заняты (адрес сети и широковещательный), остаётся 254.","hint":"Маска оставляет 8 бит под адреса устройств: всего 256 адресов. Вычтите два служебных.","options":[]},{"id":"inf-speed-1","topic":"Количество информации","type":"input","difficulty":3,"question":"Файл объёмом 4 Мбайт передаётся со скоростью 2²⁰ бит/с. Сколько секунд займёт передача?","answer":"32","explanation":"4 Мбайт = 4·2²⁰ байт = 32·2²⁰ бит. Время = объём / скорость = 32·2²⁰ / 2²⁰ = 32 секунды.","hint":"Приведите объём к битам: 4 Мбайт = 4·2²⁰ байт = 32·2²⁰ бит.","options":[]},{"id":"inf-py-1","topic":"Программирование","type":"input","difficulty":1,"question":"Что выведет программа?\n\nprint(sum(range(10)))","answer":"45","explanation":"range(10) возвращает числа 0, 1, …, 9, их сумма равна 0 + 45 = 45.","hint":"range(10) — это числа от 0 до 9. Сложите их.","options":[]},{"id":"inf-rec-1","topic":"Программирование","type":"input","difficulty":3,"question":"Последовательность задана рекуррентно: F(1) = 1, F(2) = 1, F(n) = F(n − 1) + F(n − 2). Чему равно F(7)?","answer":"13","explanation":"Последовательно: F(3) = 2, F(4) = 3, F(5) = 5, F(6) = 8, F(7) = 13.","hint":"Выписывайте значения по порядку: F(3), F(4), … до F(7).","options":[]},{"id":"inf-base-2","topic":"Системы счисления","type":"input","difficulty":2,"question":"Сколько цифр в двоичной записи числа 2¹⁰ − 1?","answer":"10","explanation":"2¹⁰ — это 1 с десятью нулями, то есть 1024. Тогда 2¹⁰ − 1 = 1023 = 1111111111₂: десять единиц, значит в записи 10 цифр.","hint":"2¹⁰ — это 1 с десятью нулями. Вычтите единицу.","options":[]},{"id":"inf-logic-2","topic":"Логика","type":"input","difficulty":2,"question":"Сколько существует различных наборов значений логических переменных A, B, C, D, при которых выражение A И B истинно?","answer":"4","explanation":"A И B истинно только при A = 1 и B = 1. Переменные C и D свободны: их 2² = 4 набора. Итого 4 набора.","hint":"Чтобы A И B было истинно, оба должны быть равны 1. Оставшиеся переменные C и D могут принимать любые значения.","options":[]},{"id":"inf-algo-1","topic":"Алгоритмы","type":"input","difficulty":2,"question":"Выполняется алгоритм:\n\na = 5\nb = 3\na = a + b\nb = a − b\na = a − b\n\nЧему равно a после выполнения?","answer":"3","explanation":"Шаг 1: a = 5, b = 3. Шаг 2: a = 8. Шаг 3: b = 8 − 3 = 5. Шаг 4: a = 8 − 5 = 3. Это классический обмен значений переменных.","hint":"Выполняйте команды по порядку и записывайте новые значения a и b.","options":[]}],"theory":[{"topic":"Системы счисления","text":"Перевод в десятичную: складывайте цифры, умноженные на основание в степени разряда. 1011₂ = 1·8 + 0·4 + 1·2 + 1 = 11. Перевод из десятичной в двоичную — деление на 2 с записью остатков снизу вверх. Число 2ⁿ в двоичной системе — единица и n нулей; 2ⁿ − 1 — n единиц."},{"topic":"Количество информации","text":"1 байт = 8 бит, 1 Кбайт = 1024 байта = 2¹⁰ байт, 1 Мбайт = 2²⁰ байт. Объём текста = число символов × биты на символ. При кодировке 16 битами каждый символ занимает 2 байта. Скорость передачи: время = объём / скорость; единицы приводите к битам и секундам."},{"topic":"Алгебра логики","text":"Операции: НЕ (инверсия), И (конъюнкция), ИЛИ (дизъюнкция). A И B истинно только при A = 1 и B = 1. A ИЛИ B ложно только при A = 0 и B = 0. Импликация A → B ложна только при A = 1, B = 0. Число наборов из n переменных — 2ⁿ; каждая свободная переменная удваивает число наборов."},{"topic":"Анализ алгоритмов","text":"Читайте программу построчно и записывайте значения переменных в таблицу. В циклах следите за границами: range(1, 6) даёт 1, 2, 3, 4, 5. Для рекурсии выписывайте значения от базы: F(1), F(2), далее по формуле. Проверяйте обмен значениями: a = a + b; b = a − b; a = a − b."},{"topic":"Сети и адресация","text":"Маска 255.255.255.0 означает 24 бита под номер сети и 8 бит под адреса устройств: всего 2⁸ = 256 адресов, из них 254 доступны компьютерам (адрес сети и широковещательный заняты). В маске 255.255.255.192 под устройства остаётся 6 бит — 62 адреса. IP-адрес и маску удобно переводить в двоичный вид по октетам."}],"guide":{"steps":["Запишите условие в виде таблицы, схемы или последовательности шагов.","Переведите числа в нужную систему счисления и выполните действия по шагам.","Проверьте результат обратным переводом или подстановкой."],"exampleProblem":"Переведите число 1010₂ в десятичную систему счисления.","exampleSolution":"1010₂ = 1·8 + 0·4 + 1·2 + 0·1 = 10.","videoUrl":""}},{"key":"biology","title":"Биология","short":"Б","topics":["Генетика","Клетка","Кровь","Грибы","Экология"],"tasks":[{"id":"bio-chrom-1","topic":"Генетика","type":"input","difficulty":1,"question":"Сколько хромосом содержится в соматической клетке человека?","answer":"46","explanation":"В соматической клетке человека 46 хромосом (23 пары), в гамете — 23.","hint":"В половой клетке человека 23 хромосомы, а в соматической — вдвое больше.","options":[]},{"id":"bio-organoid-1","topic":"Клетка","type":"choice","difficulty":1,"question":"Какой органоид отвечает за синтез белка?","answer":"рибосома","explanation":"Синтез белка происходит на рибосомах. Митохондрии дают энергию, лизосомы расщепляют вещества, аппарат Гольджи сортирует белки.","hint":"Этот органоид состоит из РНК и белков и может располагаться на шероховатой ЭПС.","options":["рибосома","митохондрия","лизосома","аппарат Гольджи"]},{"id":"bio-photo-1","topic":"Клетка","type":"choice","difficulty":1,"question":"В каком органоиде происходит фотосинтез?","answer":"хлоропласт","explanation":"Фотосинтез идёт в хлоропластах, содержащих хлорофилл.","hint":"Этот органоид содержит хлорофилл и придаёт листьям зелёный цвет.","options":["хлоропласт","митохондрия","ядро","вакуоль"]},{"id":"bio-dna-1","topic":"Генетика","type":"choice","difficulty":3,"question":"Какой нуклеотид комплементарен аденину в молекуле ДНК?","answer":"тимин","explanation":"По правилу комплементарности в ДНК аденин образует пару с тимином, а гуанин — с цитозином. Урацил встречается в РНК.","hint":"В ДНК аденин соединяется с тимином, гуанин — с цитозином.","options":["тимин","гуанин","цитозин","урацил"]},{"id":"bio-meiosis-1","topic":"Генетика","type":"choice","difficulty":2,"question":"Какое деление клетки приводит к образованию гамет?","answer":"мейоз","explanation":"Мейоз — деление, при котором образуются гаплоидные половые клетки с половиной набора хромосом.","hint":"При этом делении число хромосом уменьшается вдвое.","options":["мейоз","митоз","амитоз","дробление"]},{"id":"bio-blood-1","topic":"Кровь","type":"choice","difficulty":1,"question":"Какие клетки крови переносят кислород?","answer":"эритроциты","explanation":"Эритроциты содержат гемоглобин, который связывает и переносит кислород. Лейкоциты отвечают за иммунитет, тромбоциты — за свёртывание.","hint":"Эти клетки содержат гемоглобин.","options":["эритроциты","лейкоциты","тромбоциты","лимфоциты"]},{"id":"bio-fungi-1","topic":"Грибы","type":"choice","difficulty":1,"question":"Какое вещество образует клеточную стенку грибов?","answer":"хитин","explanation":"Клеточная стенка грибов состоит из хитина. Целлюлоза характерна для растений, муреин — для бактерий.","hint":"Такое же вещество есть в наружном покрове насекомых.","options":["хитин","целлюлоза","муреин","лигнин"]},{"id":"bio-eco-1","topic":"Экология","type":"choice","difficulty":1,"question":"Кто в экосистеме является продуцентом?","answer":"растения","explanation":"Продуценты — растения и другие фотосинтезирующие организмы. Грибы и бактерии — редуценты, животные — консументы.","hint":"Эти организмы создают органические вещества из неорганических.","options":["растения","грибы","травоядные животные","хищники"]}],"theory":[{"topic":"Клетка","text":"Ядро хранит наследственную информацию. Митохондрии вырабатывают энергию, рибосомы синтезируют белки, хлоропласты обеспечивают фотосинтез, лизосомы расщепляют вещества. Клеточная мембрана регулирует обмен веществ."},{"topic":"Генетика","text":"ДНК состоит из нуклеотидов; аденин комплементарен тимину, гуанин — цитозину. Митоз даёт две одинаковые клетки, мейоз — четыре гаплоидные гаметы. У человека 46 хромосом в соматической клетке и 23 в гамете."},{"topic":"Организм человека","text":"Эритроциты переносят кислород, лейкоциты защищают от инфекций, тромбоциты участвуют в свёртывании крови. Кровь движется по большому и малому кругам кровообращения; сердце состоит из четырёх камер."},{"topic":"Экология","text":"Продуценты создают органические вещества (растения), консументы потребляют их (животные), редуценты разлагают остатки (грибы и бактерии). Пищевая цепь начинается с продуцентов. Устойчивость экосистемы зависит от разнообразия видов."}],"guide":{"steps":["Определите, о какой системе, органоиде или уровне организации идёт речь.","Вспомните ключевое определение и отбросьте неверные варианты.","Сверьте выбранный ответ с условием задания."],"exampleProblem":"Какой органоид отвечает за синтез белка?","exampleSolution":"Рибосома. Митохондрии дают энергию, лизосомы расщепляют вещества.","videoUrl":""}},{"key":"history","title":"История","short":"Ист","topics":["Древняя Русь","Московское царство","Российская империя","XX век"],"tasks":[{"id":"hist-988","topic":"Древняя Русь","type":"input","difficulty":1,"question":"В каком году произошло Крещение Руси?","answer":"988","explanation":"Крещение Руси произошло в 988 году при князе Владимире Святом.","hint":"Событие связано с князем Владимиром Святославичем.","options":[]},{"id":"hist-1380","topic":"Древняя Русь","type":"input","difficulty":1,"question":"В каком году состоялась Куликовская битва?","answer":"1380","explanation":"Куликовская битва состоялась в 1380 году. Войско Дмитрия Донского разбило армию Мамая.","hint":"Битва произошла на Дону, ей руководил Дмитрий Донской.","options":[]},{"id":"hist-ivan","topic":"Московское царство","type":"choice","difficulty":2,"question":"Кто первым принял титул царя?","answer":"Иван IV","explanation":"Иван IV Грозный в 1547 году первым официально принял титул царя.","hint":"Это произошло в 1547 году.","options":["Иван IV","Иван III","Пётр I","Василий III"]},{"id":"hist-1703","topic":"Российская империя","type":"input","difficulty":1,"question":"В каком году был основан Санкт-Петербург?","answer":"1703","explanation":"Санкт-Петербург основан в 1703 году Петром I.","hint":"Город основал Пётр I в ходе Северной войны.","options":[]},{"id":"hist-1812","topic":"Российская империя","type":"input","difficulty":1,"question":"В каком году произошла Отечественная война с Наполеоном?","answer":"1812","explanation":"Отечественная война 1812 года завершилась изгнанием армии Наполеона из России.","hint":"В этом году состоялось Бородинское сражение.","options":[]},{"id":"hist-1861","topic":"Российская империя","type":"input","difficulty":3,"question":"В каком году в России отменили крепостное право?","answer":"1861","explanation":"Крепостное право отменили в 1861 году манифестом Александра II.","hint":"Реформа проведена при Александре II.","options":[]},{"id":"hist-1945","topic":"XX век","type":"input","difficulty":1,"question":"В каком году завершилась Великая Отечественная война?","answer":"1945","explanation":"Великая Отечественная война завершилась в 1945 году победой над нацистской Германией.","hint":"В этом году прошёл Парад Победы на Красной площади.","options":[]},{"id":"hist-1961","topic":"XX век","type":"input","difficulty":1,"question":"В каком году Юрий Гагарин совершил первый полёт человека в космос?","answer":"1961","explanation":"Первый полёт человека в космос состоялся 12 апреля 1961 года.","hint":"Полёт длился 108 минут на корабле «Восток».","options":[]}],"theory":[{"topic":"Древняя Русь","text":"862 год — призвание варягов, 882 — объединение Киева и Новгорода Олегом, 988 — Крещение Руси при Владимире Святом. В XII веке началась раздробленность. Куликовская битва 1380 года укрепила Москву как центр объединения земель."},{"topic":"Московское царство","text":"Иван III завершил объединение вокруг Москвы и в 1480 году покончил с ордынской зависимостью. Иван IV в 1547 году первым принял титул царя. В XVII веке началась династия Романовых."},{"topic":"Российская империя","text":"Пётр I основал Санкт-Петербург в 1703 году и провозгласил империю в 1721-м. Отечественная война 1812 года завершилась изгнанием Наполеона. Крепостное право отменили в 1861 году при Александре II."},{"topic":"XX век","text":"Великая Отечественная война шла с 1941 по 1945 год и завершилась Победой. В 1961 году Юрий Гагарин совершил первый полёт человека в космос. Эти даты часто встречаются в заданиях на хронологию."}],"guide":{"steps":["Определите период и ключевое событие, о котором идёт речь.","Вспомните дату, участников или документ и отбросьте неверные варианты.","Проверьте хронологию: дата должна соответствовать событию."],"exampleProblem":"В каком году состоялась Куликовская битва?","exampleSolution":"В 1380 году. Битва произошла на Дону, войском руководил Дмитрий Донской.","videoUrl":""}},{"key":"social","title":"Обществознание","short":"О","topics":["Конституция и власть","Экономика","Право","Социальные группы"],"tasks":[{"id":"soc-constitution-1","topic":"Конституция и власть","type":"choice","difficulty":1,"question":"Какой документ имеет высшую юридическую силу в Российской Федерации?","answer":"Конституция РФ","explanation":"Конституция РФ имеет высшую юридическую силу и прямое действие на всей территории страны.","hint":"Это основной закон государства.","options":["Конституция РФ","Гражданский кодекс","федеральный закон","указ Президента"]},{"id":"soc-president-1","topic":"Конституция и власть","type":"input","difficulty":1,"question":"На сколько лет избирается Президент Российской Федерации?","answer":"6","explanation":"По Конституции РФ Президент избирается на 6 лет.","hint":"Срок был увеличен с 4 до 6 лет.","options":[]},{"id":"soc-duma-1","topic":"Конституция и власть","type":"choice","difficulty":1,"question":"Как называется нижняя палата Федерального Собрания РФ?","answer":"Государственная Дума","explanation":"Федеральное Собрание состоит из Совета Федерации и Государственной Думы. Нижняя палата — Государственная Дума.","hint":"Депутаты этой палаты избираются гражданами.","options":["Государственная Дума","Совет Федерации","Правительство","Конституционный суд"]},{"id":"soc-market-1","topic":"Экономика","type":"choice","difficulty":1,"question":"Что является признаком рыночной экономики?","answer":"конкуренция","explanation":"Рыночная экономика основана на частной собственности, свободе предпринимательства и конкуренции.","hint":"Производители борются за покупателя.","options":["конкуренция","государственное планирование","отсутствие частной собственности","фиксированные цены"]},{"id":"soc-money-1","topic":"Экономика","type":"choice","difficulty":2,"question":"Какую функцию выполняют деньги при обмене товара на деньги?","answer":"средство обращения","explanation":"При обмене товара на деньги они выполняют функцию средства обращения.","hint":"Деньги выступают посредником при купле-продаже.","options":["средство обращения","средство производства","предмет потребления","фактор производства"]},{"id":"soc-law-1","topic":"Право","type":"choice","difficulty":3,"question":"К какой отрасли права относится право собственности?","answer":"гражданское","explanation":"Право собственности — институт гражданского права, регулирующий имущественные отношения.","hint":"Эта отрасль регулирует имущественные отношения.","options":["гражданское","уголовное","административное","конституционное"]},{"id":"soc-family-1","topic":"Социальные группы","type":"choice","difficulty":1,"question":"Что из перечисленного является малой социальной группой?","answer":"семья","explanation":"Семья — малая социальная группа, основанная на непосредственных контактах. Нация и класс — большие группы.","hint":"В такой группе люди связаны непосредственными личными контактами.","options":["семья","нация","класс","профессиональное сообщество"]},{"id":"soc-republic-1","topic":"Конституция и власть","type":"choice","difficulty":1,"question":"Какая форма правления установлена в Российской Федерации?","answer":"республика","explanation":"По Конституции РФ форма правления — республика. Федерация — форма государственного устройства, демократия — политический режим.","hint":"Глава государства избирается, а не наследует власть.","options":["республика","монархия","федерация","демократия"]}],"theory":[{"topic":"Конституция и власть","text":"Конституция РФ имеет высшую юридическую силу и прямое действие. Президент избирается на 6 лет. Федеральное Собрание состоит из Совета Федерации и Государственной Думы; Дума — нижняя палата. Правительство осуществляет исполнительную власть."},{"topic":"Экономика","text":"Рыночная экономика основана на частной собственности, свободе предпринимательства и конкуренции. Деньги выполняют функции меры стоимости, средства обращения, средства платежа, накопления и мировых денег. Спрос и предложение формируют цену."},{"topic":"Право","text":"Право собственности — институт гражданского права. Уголовное право регулирует преступления и наказания, административное — проступки в сфере управления. Права человека закреплены в Конституции и международных документах."},{"topic":"Социальные группы","text":"Малая социальная группа — немногочисленная группа с непосредственными контактами: семья, класс, друзья. Большие группы — нации, классы, профессиональные сообщества. Социальная роль — ожидаемое поведение человека в группе."}],"guide":{"steps":["Определите сферу: власть, экономика, право или социальные отношения.","Вспомните определение, признак или норму закона.","Выберите вариант, который точно соответствует формулировке."],"exampleProblem":"Какой документ имеет высшую юридическую силу в РФ?","exampleSolution":"Конституция РФ. Она обладает высшей юридической силой и прямым действием.","videoUrl":""}},{"key":"geography","title":"География","short":"Г","topics":["Океаны и материки","Страны и столицы","Горы и озёра","Реки России","Регионы России","Крайние точки"],"tasks":[{"id":"geo-ocean-1","topic":"Океаны и материки","type":"choice","difficulty":1,"question":"Какой океан является самым большим по площади?","answer":"Тихий","explanation":"Тихий океан — самый большой и глубокий океан Земли.","hint":"Он омывает берега Азии, Америки и Австралии.","options":["Тихий","Атлантический","Индийский","Северный Ледовитый"]},{"id":"geo-mainland-1","topic":"Океаны и материки","type":"choice","difficulty":1,"question":"Какой материк является самым большим по площади?","answer":"Евразия","explanation":"Евразия — самый большой материк, его площадь около 54 млн км².","hint":"На этом материке расположены и Европа, и Азия.","options":["Евразия","Африка","Северная Америка","Антарктида"]},{"id":"geo-capital-1","topic":"Страны и столицы","type":"choice","difficulty":1,"question":"Какой город является столицей Австралии?","answer":"Канберра","explanation":"Столица Австралии — Канберра. Сидней и Мельбурн — крупнейшие города, но не столица.","hint":"Столица была специально построена как административный центр.","options":["Канберра","Сидней","Мельбурн","Окленд"]},{"id":"geo-mountain-1","topic":"Горы и озёра","type":"choice","difficulty":1,"question":"Какие горы являются самыми высокими в мире?","answer":"Гималаи","explanation":"Гималаи — самые высокие горы мира, высшая точка — Эверест (8849 м).","hint":"В этих горах находится Эверест.","options":["Гималаи","Альпы","Анды","Кавказ"]},{"id":"geo-baikal-1","topic":"Горы и озёра","type":"choice","difficulty":1,"question":"Какое озеро является самым глубоким в мире?","answer":"Байкал","explanation":"Байкал — самое глубокое озеро мира, его максимальная глубина около 1642 м.","hint":"Озеро находится в Восточной Сибири.","options":["Байкал","Каспийское море","Танганьика","Верхнее"]},{"id":"geo-lena-1","topic":"Реки России","type":"choice","difficulty":2,"question":"Какая река является самой длинной из полностью протекающих по территории России?","answer":"Лена","explanation":"Лена — самая длинная река, полностью протекающая по России (около 4400 км).","hint":"Река течёт в Якутии и впадает в море Лаптевых.","options":["Лена","Обь","Енисей","Амур"]},{"id":"geo-kuzbass-1","topic":"Регионы России","type":"choice","difficulty":2,"question":"В каком регионе находится Кузнецкий угольный бассейн (Кузбасс)?","answer":"Кемеровская область","explanation":"Кузбасс находится в Кемеровской области и является одним из крупнейших угольных бассейнов мира.","hint":"Регион расположен на юге Западной Сибири.","options":["Кемеровская область","Свердловская область","Тюменская область","Иркутская область"]},{"id":"geo-point-1","topic":"Крайние точки","type":"choice","difficulty":3,"question":"Как называется крайняя восточная материковая точка России?","answer":"мыс Дежнёва","explanation":"Крайняя восточная материковая точка России — мыс Дежнёва на Чукотке.","hint":"Точка расположена на Чукотке и названа в честь землепроходца.","options":["мыс Дежнёва","мыс Челюскин","мыс Флигели","Балтийская коса"]}],"theory":[{"topic":"Океаны и материки","text":"Тихий океан — самый большой и глубокий. Евразия — самый большой материк, Африка — самый жаркий. Евразию и Африку разделяет Суэцкий канал, Северную и Южную Америку — Панамский."},{"topic":"Россия: рельеф и воды","text":"Лена — самая длинная река, полностью протекающая по России. Байкал — самое глубокое озеро мира. Крайняя восточная материковая точка — мыс Дежнёва, северная — мыс Челюскин."},{"topic":"Климат и природные зоны","text":"Тундра — холод, многолетняя мерзлота и мхи. Тайга — хвойные леса. Смешанные леса, лесостепь и степь сменяются с севера на юг. Климат России в основном умеренный континентальный."},{"topic":"Регионы и ресурсы","text":"Кузбасс — крупный угольный бассейн в Кемеровской области. Урал богат рудами, Западная Сибирь — нефтью и газом. Сельское хозяйство развито в степной зоне."}],"guide":{"steps":["Определите, что нужно найти: объект, регион, столицу или природную зону.","Вспомните карту и сравните варианты по положению, площади или глубине.","Проверьте ответ по карте или списку географических рекордов."],"exampleProblem":"Какой город является столицей Австралии?","exampleSolution":"Канберра. Сидней и Мельбурн — крупнейшие города, но не столица.","videoUrl":""}},{"key":"literature","title":"Литература","short":"Л","topics":["XIX век","XX век"],"tasks":[{"id":"lit-pushkin-1","topic":"XIX век","type":"choice","difficulty":1,"question":"Кто автор романа в стихах «Евгений Онегин»?","answer":"А. С. Пушкин","explanation":"«Евгений Онегин» — роман в стихах А. С. Пушкина.","hint":"Автор жил в эпоху золотого века русской поэзии.","options":["А. С. Пушкин","М. Ю. Лермонтов","Н. В. Гоголь","И. С. Тургенев"]},{"id":"lit-gogol-1","topic":"XIX век","type":"choice","difficulty":1,"question":"Кто автор поэмы «Мёртвые души»?","answer":"Н. В. Гоголь","explanation":"«Мёртвые души» — поэма Н. В. Гоголя.","hint":"Автор также написал комедию «Ревизор».","options":["Н. В. Гоголь","И. А. Гончаров","М. Е. Салтыков-Щедрин","А. П. Чехов"]},{"id":"lit-turgenev-1","topic":"XIX век","type":"choice","difficulty":1,"question":"Кто автор романа «Отцы и дети»?","answer":"И. С. Тургенев","explanation":"«Отцы и дети» написал И. С. Тургенев. Главный герой — Евгений Базаров.","hint":"Главный герой романа — Базаров.","options":["И. С. Тургенев","Л. Н. Толстой","Ф. М. Достоевский","А. Н. Островский"]},{"id":"lit-tolstoy-1","topic":"XIX век","type":"choice","difficulty":1,"question":"Кто автор романа-эпопеи «Война и мир»?","answer":"Л. Н. Толстой","explanation":"«Война и мир» — роман-эпопея Л. Н. Толстого.","hint":"Автор также написал роман «Анна Каренина».","options":["Л. Н. Толстой","Ф. М. Достоевский","И. С. Тургенев","И. А. Гончаров"]},{"id":"lit-dostoevsky-1","topic":"XIX век","type":"choice","difficulty":1,"question":"Кто автор романа «Преступление и наказание»?","answer":"Ф. М. Достоевский","explanation":"«Преступление и наказание» написал Ф. М. Достоевский.","hint":"Главный герой — Родион Раскольников.","options":["Ф. М. Достоевский","Л. Н. Толстой","А. П. Чехов","И. А. Бунин"]},{"id":"lit-gore-1","topic":"XIX век","type":"choice","difficulty":3,"question":"К какому жанру относится произведение А. С. Грибоедова «Горе от ума»?","answer":"комедия","explanation":"«Горе от ума» — комедия в стихах А. С. Грибоедова.","hint":"Произведение построено на конфликте Чацкого с фамусовским обществом.","options":["комедия","трагедия","драма","поэма"]},{"id":"lit-pechorin-1","topic":"XIX век","type":"choice","difficulty":2,"question":"Кто является главным героем романа «Герой нашего времени»?","answer":"Печорин","explanation":"Главный герой романа М. Ю. Лермонтова — Григорий Печорин.","hint":"Роман написан М. Ю. Лермонтовым.","options":["Печорин","Онегин","Чацкий","Базаров"]},{"id":"lit-sholokhov-1","topic":"XX век","type":"choice","difficulty":1,"question":"Кто автор романа «Тихий Дон»?","answer":"М. А. Шолохов","explanation":"«Тихий Дон» — роман-эпопея М. А. Шолохова.","hint":"Автор получил Нобелевскую премию по литературе.","options":["М. А. Шолохов","М. А. Булгаков","А. П. Платонов","Б. Л. Пастернак"]}],"theory":[{"topic":"XIX век","text":"А. С. Пушкин — «Евгений Онегин», Н. В. Гоголь — «Мёртвые души», И. С. Тургенев — «Отцы и дети», Л. Н. Толстой — «Война и мир», Ф. М. Достоевский — «Преступление и наказание»."},{"topic":"Жанры и герои","text":"«Горе от ума» А. С. Грибоедова — комедия. Главный герой «Героя нашего времени» — Печорин. Онегин, Чацкий и Базаров — разные типы героев своего времени."},{"topic":"Анализ произведения","text":"Тема — то, о чём произведение, идея — главная мысль. Композиция — построение текста. Конфликт движет сюжет. Средства выразительности: эпитет, метафора, сравнение, олицетворение."},{"topic":"XX век","text":"М. А. Шолохов — «Тихий Дон», М. А. Булгаков — «Мастер и Маргарита», А. А. Блок — поэма «Двенадцать». В заданиях важно отличать автора, жанр и главного героя."}],"guide":{"steps":["Определите, о чём спрашивают: автор, произведение, жанр или герой.","Вспомните ключевые факты биографии и сюжета.","Отбросьте варианты, которые относятся к другим произведениям."],"exampleProblem":"Кто автор романа в стихах «Евгений Онегин»?","exampleSolution":"А. С. Пушкин. Роман в стихах «Евгений Онегин» — его произведение.","videoUrl":""}},{"key":"english","title":"Английский язык","short":"Анг","topics":["Грамматика","Лексика"],"tasks":[{"id":"en-present-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: She ___ to school every day.","answer":"goes","explanation":"В Present Simple с he/she/it глагол получает окончание -s: she goes.","hint":"Подлежащее she в Present Simple требует окончания -s.","options":["goes","go","going","gone"]},{"id":"en-plural-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите форму множественного числа слова child.","answer":"children","explanation":"Множественное число слова child — children (исключение).","hint":"Это исключение, как man — men.","options":["children","childs","childes","childrens"]},{"id":"en-past-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите форму прошедшего времени глагола go.","answer":"went","explanation":"Past Simple глагола go — went. Форма gone — причастие прошедшего времени.","hint":"Это неправильный глагол, как see — saw.","options":["went","goed","gone","going"]},{"id":"en-there-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: There ___ a book on the table.","answer":"is","explanation":"С существительным в единственном числе используется there is: There is a book on the table.","hint":"Подлежащее a book стоит в единственном числе.","options":["is","are","be","am"]},{"id":"en-comparative-1","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите сравнительную степень прилагательного good.","answer":"better","explanation":"Сравнительная степень good — better, превосходная — the best.","hint":"Это исключение: good — better — the best.","options":["better","gooder","best","more good"]},{"id":"en-since-1","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите правильный вариант: I have lived here ___ 2010.","answer":"since","explanation":"В Present Perfect since указывает на начальную точку: since 2010. For используется с промежутком: for ten years.","hint":"2010 — конкретная точка отсчёта, а не промежуток времени.","options":["since","for","from","at"]},{"id":"en-vocab-1","topic":"Лексика","type":"choice","difficulty":1,"question":"Что означает английское слово environment?","answer":"окружающая среда","explanation":"Environment — окружающая среда. Equipment — оборудование, entertainment — развлечение, enterprise — предприятие.","hint":"Слово часто встречается в темах про экологию.","options":["окружающая среда","оборудование","развлечение","предприятие"]},{"id":"en-conditional-1","topic":"Грамматика","type":"choice","difficulty":3,"question":"Выберите правильный вариант: If it rains, we ___ at home.","answer":"will stay","explanation":"First Conditional: If it rains, we will stay at home.","hint":"Это условное предложение первого типа: if + Present Simple, will + глагол.","options":["will stay","stayed","would stay","stay"]}],"theory":[{"topic":"Времена","text":"Present Simple: I go, he goes. Past Simple: I went. Present Perfect: have/has + V3, маркеры since и for. Если действие регулярное — Present Simple, если завершилось в прошлом с датой — Past Simple."},{"topic":"Существительные и артикли","text":"Множественное число: child — children, man — men, woman — women. Артикль a/an — для исчисляемого единственного числа, the — для конкретного предмета. There is — единственное число, there are — множественное."},{"topic":"Степени сравнения","text":"good — better — the best, bad — worse — the worst, many — more — the most. Короткие прилагательные: -er, -est; длинные: more, the most."},{"topic":"Условные предложения","text":"First Conditional: If + Present Simple, will + инфинитив. Пример: If it rains, we will stay at home. В придаточной части после if будущее не используется."}],"guide":{"steps":["Определите время, лицо и число подлежащего.","Вспомните нужную форму глагола, артикль или степень сравнения.","Подставьте вариант в предложение и проверьте согласование."],"exampleProblem":"Выберите правильный вариант: She ___ to school every day.","exampleSolution":"goes. Present Simple, третье лицо единственного числа.","videoUrl":""}},{"key":"german","title":"Немецкий язык","short":"Нем","topics":["Грамматика","Лексика"],"tasks":[{"id":"de-sein-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: Ich ___ Student.","answer":"bin","explanation":"Спряжение sein: ich bin, du bist, er/sie ist, wir sind, ihr seid, sie sind.","hint":"Глагол sein в первом лице единственного числа: ich bin.","options":["bin","bist","ist","sind"]},{"id":"de-plural-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите множественное число слова Kind.","answer":"Kinder","explanation":"Множественное число слова Kind — Kinder.","hint":"Многие немецкие существительные среднего рода образуют множественное число с -er.","options":["Kinder","Kinds","Kinden","Kindes"]},{"id":"de-heissen-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: Wie ___ du?","answer":"heißt","explanation":"Спряжение heißen: ich heiße, du heißt, er/sie heißt, wir heißen.","hint":"Глагол heißen во втором лице единственного числа.","options":["heißt","heiße","heißen","heißest"]},{"id":"de-akkusativ-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный артикль: Ich sehe ___ Mann.","answer":"den","explanation":"В Akkusativ мужской род: der → den. Поэтому Ich sehe den Mann.","hint":"После глагола sehen используется винительный падеж (Akkusativ).","options":["den","der","dem","des"]},{"id":"de-perfekt-1","topic":"Грамматика","type":"choice","difficulty":3,"question":"Выберите форму Perfekt глагола gehen для ich.","answer":"bin gegangen","explanation":"Perfekt: ich bin gegangen. Глагол gehen обозначает движение, поэтому используется sein.","hint":"Глаголы движения образуют Perfekt с sein.","options":["bin gegangen","habe gegangen","bin gegeht","habe gegeht"]},{"id":"de-fahren-1","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите правильный вариант: Wir ___ nach Berlin.","answer":"fahren","explanation":"Спряжение fahren: ich fahre, du fährst, er fährt, wir fahren.","hint":"Форма глагола для wir совпадает с инфинитивом.","options":["fahren","fährt","fahre","fahrst"]},{"id":"de-vocab-1","topic":"Лексика","type":"choice","difficulty":1,"question":"Что означает немецкое слово die Umwelt?","answer":"окружающая среда","explanation":"die Umwelt — окружающая среда. die Schule — школа, der Stundenplan — расписание, die Reise — путешествие.","hint":"Слово часто встречается в темах об экологии.","options":["окружающая среда","школьное здание","расписание","путешествие"]},{"id":"de-lernen-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: Am Montag ___ ich Deutsch.","answer":"lerne","explanation":"Спряжение lernen: ich lerne, du lernst, er lernt, wir lernen.","hint":"Подлежащее ich требует окончания -e.","options":["lerne","lernst","lernt","lernen"]}],"theory":[{"topic":"Глагол sein и настоящее время","text":"ich bin, du bist, er/sie ist, wir sind, ihr seid, sie sind. В Präsens глагол спрягается по лицам: ich lerne, du lernst, er lernt, wir lernen."},{"topic":"Падежи","text":"Nominativ — кто? Akkusativ — кого? Dativ — кому? В Akkusativ артикль der меняется на den: Ich sehe den Mann. После предлогов in, auf, unter возможен Dativ или Akkusativ в зависимости от движения."},{"topic":"Перфект","text":"Perfekt образуется: haben/sein + Partizip II. Движение и изменение состояния — с sein: ich bin gegangen. Остальные глаголы — с haben: ich habe gelernt."},{"topic":"Лексика","text":"die Umwelt — окружающая среда, die Schule — школа, der Unterricht — урок, die Prüfung — экзамен. Учите слова с артиклями: род часто проверяют в заданиях."}],"guide":{"steps":["Определите лицо, число и падеж.","Вспомните форму глагола, артикля или местоимения.","Подставьте вариант и проверьте порядок слов."],"exampleProblem":"Выберите правильный вариант: Ich ___ Student.","exampleSolution":"bin. Глагол sein: ich bin, du bist, er ist.","videoUrl":""}},{"key":"french","title":"Французский язык","short":"Фр","topics":["Грамматика","Лексика"],"tasks":[{"id":"fr-etre-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: Je ___ étudiant.","answer":"suis","explanation":"Спряжение être: je suis, tu es, il/elle est, nous sommes, vous êtes, ils sont.","hint":"Глагол être в первом лице единственного числа.","options":["suis","es","est","sommes"]},{"id":"fr-plural-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите множественное число слова livre.","answer":"livres","explanation":"Множественное число livre — livres.","hint":"Во французском множественное число чаще всего образуется прибавлением -s.","options":["livres","livre","livreux","livrets"]},{"id":"fr-aller-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: Tu ___ à l'école.","answer":"vas","explanation":"Спряжение aller: je vais, tu vas, il/elle va, nous allons, vous allez, ils vont.","hint":"Глагол aller во втором лице единственного числа.","options":["vas","va","vais","allez"]},{"id":"fr-article-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный артикль: ___ maison est grande.","answer":"La","explanation":"Maison женского рода, поэтому используется определённый артикль la: la maison.","hint":"Maison — существительное женского рода.","options":["La","Le","Les","L'"]},{"id":"fr-passe-1","topic":"Грамматика","type":"choice","difficulty":3,"question":"Выберите форму passé composé глагола aller для je.","answer":"suis allé","explanation":"Passé composé: je suis allé. С être согласуется причастие: allé.","hint":"Глаголы движения спрягаются в passé composé с être.","options":["suis allé","ai allé","suis allez","ai allez"]},{"id":"fr-parler-1","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите правильный вариант: Nous ___ français.","answer":"parlons","explanation":"Спряжение parler: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent.","hint":"Окончание для nous в настоящем времени — -ons.","options":["parlons","parlez","parle","parlent"]},{"id":"fr-vocab-1","topic":"Лексика","type":"choice","difficulty":1,"question":"Что означает французское слово l'environnement?","answer":"окружающая среда","explanation":"l'environnement — окружающая среда. l'équipement — оборудование, le divertissement — развлечение, l'entreprise — предприятие.","hint":"Слово часто встречается в темах об экологии.","options":["окружающая среда","оборудование","развлечение","предприятие"]},{"id":"fr-venir-1","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите правильный вариант: Le lundi, je ___ au lycée.","answer":"vais","explanation":"je vais au lycée — я хожу в лицей. Формы: je vais, tu vas, il va.","hint":"Форма глагола aller для je.","options":["vais","vas","va","aller"]}],"theory":[{"topic":"Глагол être и avoir","text":"être: je suis, tu es, il/elle est, nous sommes, vous êtes, ils sont. avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont. Эти глаголы — основа большинства времён."},{"topic":"Артикли и род","text":"Определённые артикли: le (м. р.), la (ж. р.), les (мн. ч.). Неопределённые: un, une, des. Перед гласной le/la сокращаются до l': l'école."},{"topic":"Passé composé","text":"Образуется: avoir/être + participe passé. С être спрягаются глаголы движения и возвратные: je suis allé. С avoir — большинство: j'ai parlé."},{"topic":"Лексика","text":"l'école — школа, l'environnement — окружающая среда, le lycée — лицей, l'examen — экзамен. Учите слова с артиклями и родом."}],"guide":{"steps":["Определите лицо, число и время.","Вспомните спряжение глагола или нужный артикль.","Подставьте вариант и проверьте согласование."],"exampleProblem":"Выберите правильный вариант: Je ___ étudiant.","exampleSolution":"suis. Глагол être: je suis, tu es, il est.","videoUrl":""}},{"key":"spanish","title":"Испанский язык","short":"Исп","topics":["Грамматика","Лексика"],"tasks":[{"id":"es-ser-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: Yo ___ estudiante.","answer":"soy","explanation":"Спряжение ser: yo soy, tú eres, él/ella es, nosotros somos, vosotros sois, ellos son.","hint":"Глагол ser в первом лице единственного числа.","options":["soy","eres","es","somos"]},{"id":"es-plural-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите множественное число слова libro.","answer":"libros","explanation":"Множественное число libro — libros.","hint":"Если слово оканчивается на гласную, добавляется -s.","options":["libros","libro","libres","libras"]},{"id":"es-estar-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный вариант: ¿Cómo ___ tú?","answer":"estás","explanation":"Спряжение estar: yo estoy, tú estás, él/ella está, nosotros estamos.","hint":"Глагол estar во втором лице единственного числа.","options":["estás","está","estoy","estamos"]},{"id":"es-article-1","topic":"Грамматика","type":"choice","difficulty":1,"question":"Выберите правильный артикль: ___ casa es grande.","answer":"La","explanation":"Casa женского рода, поэтому используется артикль la: la casa.","hint":"Casa — существительное женского рода единственного числа.","options":["La","El","Los","Las"]},{"id":"es-ir-1","topic":"Грамматика","type":"choice","difficulty":3,"question":"Выберите форму pretérito indefinido глагола ir для yo.","answer":"fui","explanation":"Pretérito indefinido глагола ir: fui, fuiste, fue, fuimos, fuisteis, fueron.","hint":"Это форма прошедшего завершённого времени.","options":["fui","voy","iba","iré"]},{"id":"es-hablar-1","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите правильный вариант: Nosotros ___ español.","answer":"hablamos","explanation":"Спряжение hablar: yo hablo, tú hablas, él habla, nosotros hablamos, vosotros habláis, ellos hablan.","hint":"Окончание для nosotros — -amos.","options":["hablamos","habláis","habla","hablan"]},{"id":"es-vocab-1","topic":"Лексика","type":"choice","difficulty":1,"question":"Что означает испанское выражение el medio ambiente?","answer":"окружающая среда","explanation":"el medio ambiente — окружающая среда.","hint":"Выражение часто встречается в темах об экологии.","options":["окружающая среда","средство связи","средний возраст","половина пути"]},{"id":"es-ir-2","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите правильный вариант: El lunes ___ al instituto.","answer":"voy","explanation":"El lunes voy al instituto — в понедельник я иду в школу. Форма для yo — voy.","hint":"Подлежащее подразумевается «я», форма глагола ir для yo.","options":["voy","vas","va","vamos"]}],"theory":[{"topic":"Глагол ser и estar","text":"ser: soy, eres, es, somos, sois, son — постоянные признаки. estar: estoy, estás, está, estamos, estáis, están — состояние и место. ¿Cómo estás? — Как дела?"},{"topic":"Артикли и число","text":"Определённые артикли: el (м. р.), la (ж. р.), los, las. Множественное число: libro — libros, casa — casas. Прилагательные согласуются с существительным в роде и числе."},{"topic":"Pretérito indefinido","text":"Прошедшее завершённое время: hablé, hablaste, habló, hablamos, hablasteis, hablaron. Глагол ir: fui, fuiste, fue, fuimos, fuisteis, fueron."},{"topic":"Лексика","text":"la escuela — школа, el medio ambiente — окружающая среда, el examen — экзамен, el instituto — школа/лицей. Учите слова с артиклями."}],"guide":{"steps":["Определите лицо, число и время.","Выберите ser или estar и вспомните спряжение.","Подставьте вариант и проверьте согласование."],"exampleProblem":"Выберите правильный вариант: Yo ___ estudiante.","exampleSolution":"soy. Глагол ser: yo soy, tú eres, él es.","videoUrl":""}},{"key":"chinese","title":"Китайский язык","short":"Кит","topics":["Фонетика","Иероглифы и лексика","Грамматика"],"tasks":[{"id":"zh-tone-1","topic":"Фонетика","type":"choice","difficulty":1,"question":"Какой тон у слога mā?","answer":"первый","explanation":"mā — первый тон (высокий ровный). Второй: má, третий: mǎ, четвёртый: mà.","hint":"Первый тон — высокий и ровный.","options":["первый","второй","третий","четвёртый"]},{"id":"zh-student-1","topic":"Иероглифы и лексика","type":"choice","difficulty":1,"question":"Что означает слово 学生?","answer":"ученик","explanation":"学生 (xuéshēng) — ученик, студент. 老师 — учитель, 医生 — врач, 朋友 — друг.","hint":"Слово состоит из иероглифов «учиться» и «рождаться».","options":["ученик","учитель","врач","друг"]},{"id":"zh-measure-1","topic":"Грамматика","type":"choice","difficulty":2,"question":"Выберите счётное слово: 一 ___ 书.","answer":"本","explanation":"一本书 — одна книга. 本 — счётное слово для книг. 只 — для животных, 张 — для листов, 个 — универсальное.","hint":"Это счётное слово используется для книг.","options":["本","只","张","个"]},{"id":"zh-pinyin-1","topic":"Фонетика","type":"choice","difficulty":1,"question":"Как читается слово 中国?","answer":"Zhōngguó","explanation":"中国 — Zhōngguó: первый слог в первом тоне, второй — во втором.","hint":"Первый слог — первый тон, второй — второй. Проверьте диакритические знаки.","options":["Zhōngguó","Zhōngguo","Zhōngguǒ","Zhòngguó"]},{"id":"zh-thanks-1","topic":"Иероглифы и лексика","type":"choice","difficulty":1,"question":"Что означает слово 谢谢?","answer":"спасибо","explanation":"谢谢 (xièxie) — спасибо. 请 — пожалуйста, 对不起 — извините, 你好 — здравствуйте.","hint":"Это слово говорят в знак благодарности.","options":["спасибо","пожалуйста","извините","здравствуйте"]},{"id":"zh-we-1","topic":"Иероглифы и лексика","type":"choice","difficulty":1,"question":"Какое местоимение означает «мы»?","answer":"我们","explanation":"我们 (wǒmen) — мы. 我 — я, 你 — ты, 他们 — они.","hint":"Иероглиф 们 показывает множественное число.","options":["我们","我","你","他们"]},{"id":"zh-order-1","topic":"Грамматика","type":"choice","difficulty":3,"question":"Выберите правильный порядок слов для фразы «Я изучаю китайский язык».","answer":"我学习汉语","explanation":"我学习汉语 (wǒ xuéxí Hànyǔ): я (我) изучаю (学习) китайский язык (汉语).","hint":"Порядок слов: подлежащее + сказуемое + дополнение.","options":["我学习汉语","学习我汉语","汉语学习我","我汉语学习"]},{"id":"zh-teacher-1","topic":"Иероглифы и лексика","type":"choice","difficulty":1,"question":"Что означает слово 老师?","answer":"учитель","explanation":"老师 (lǎoshī) — учитель. 学生 — ученик, 医生 — врач, 工程师 — инженер.","hint":"Первый иероглиф означает «старый», второй — «мастер».","options":["учитель","ученик","врач","инженер"]}],"theory":[{"topic":"Тоны","text":"В китайском четыре основных тона: mā (первый, ровный), má (второй, восходящий), mǎ (третий, нисходяще-восходящий), mà (четвёртый, нисходящий). Тон меняет значение слова, поэтому его важно запоминать вместе со слогом."},{"topic":"Иероглифы и счётные слова","text":"学生 — ученик, 老师 — учитель, 中国 — Китай. Для книг используется счётное слово 本: 一本书 — одна книга. Для людей — 个: 一个人."},{"topic":"Базовая грамматика","text":"Порядок слов: подлежащее + сказуемое + дополнение. 我学习汉语 — я изучаю китайский язык. Вопрос образуется с помощью 吗 в конце: 你学习汉语吗？"},{"topic":"Лексика","text":"谢谢 — спасибо, 我们 — мы, 你 — ты, 他们 — они. Учите иероглифы вместе с пиньинем и тоном."}],"guide":{"steps":["Определите, что проверяется: тон, иероглиф, счётное слово или порядок слов.","Вспомните базовую конструкцию: подлежащее + сказуемое + дополнение.","Проверьте тоны и счётное слово, затем сравните варианты."],"exampleProblem":"Что означает слово 学生?","exampleSolution":"Ученик, студент. 老师 — учитель, 医生 — врач.","videoUrl":""}}],"totalTasks":156,"difficultyLabels":{"1":"Базовый","2":"Средний","3":"Сложный"}};</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = window.__EGE_DATA__;
+  var SUBJECTS = DATA.subjects;
+  var BY_KEY = new Map(SUBJECTS.map(function (subject) { return [subject.key, subject]; }));
+  var TASKS = new Map();
+  var LEVEL_LABELS = DATA.difficultyLabels || { "1": "Базовый", "2": "Средний", "3": "Сложный" };
+  var LEVELS = [1, 2, 3];
+  SUBJECTS.forEach(function (subject) {
+    subject.tasks.forEach(function (task) {
+      task.subjectKey = subject.key;
+      task.subjectTitle = subject.title;
+      TASKS.set(task.id, task);
+    });
+  });
+
+  var STORAGE_KEY = "egeTrainerProgressV1";
+  var VARIANT_KEY = "egeTrainerCurrentVariantV1";
+  var main = document.getElementById("main");
+  var ui = {
+    topic: "all",
+    subjectKey: null,
+    variantSubject: "russian",
+    variantDifficulty: "all",
+    variantLength: 10
+  };
+  var timerId = null;
+  var CORRECT_PHRASES = ["Верно!", "Точно!", "Правильно!", "Отлично!", "В точку!"];
+  var WRONG_PHRASES = ["Неверно.", "Пока мимо.", "Есть ошибка.", "Не совсем."];
+  var SKIPPED_PHRASES = ["Пропущено.", "Смотрим разбор.", "Разберём это задание."];
+
+  function emptyProgress() {
+    return {
+      tasks: {},
+      streak: 0,
+      lastDay: null,
+      lastTask: null,
+      recent: {},
+      variants: [],
+      lastVariant: null
+    };
+  }
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return emptyProgress();
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || !parsed.tasks) return emptyProgress();
+      return {
+        tasks: parsed.tasks || {},
+        streak: Number(parsed.streak) || 0,
+        lastDay: parsed.lastDay || null,
+        lastTask: parsed.lastTask || null,
+        recent: parsed.recent && typeof parsed.recent === "object" ? parsed.recent : {},
+        variants: Array.isArray(parsed.variants) ? parsed.variants : [],
+        lastVariant: parsed.lastVariant || null
+      };
+    } catch (error) {
+      return emptyProgress();
+    }
+  }
+
+  var progress = loadProgress();
+  var currentVariant = loadVariant();
+
+  function loadVariant() {
+    try {
+      var raw = localStorage.getItem(VARIANT_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.taskIds) || !parsed.taskIds.length) return null;
+      return parsed;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveVariant() {
+    try {
+      if (currentVariant) {
+        localStorage.setItem(VARIANT_KEY, JSON.stringify(currentVariant));
+      } else {
+        localStorage.removeItem(VARIANT_KEY);
+      }
+    } catch (error) {
+      // Variant still works in memory if storage is unavailable.
+    }
+  }
+
+  function clearVariant() {
+    currentVariant = null;
+    saveVariant();
+  }
+
+  function stopTimer() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function formatDuration(totalSeconds) {
+    var seconds = Math.max(0, Math.floor(totalSeconds));
+    var hours = Math.floor(seconds / 3600);
+    var minutes = Math.floor((seconds % 3600) / 60);
+    var rest = seconds % 60;
+    var head = hours ? hours + ":" + String(minutes).padStart(2, "0") : String(minutes).padStart(2, "0");
+    return head + ":" + String(rest).padStart(2, "0");
+  }
+
+  function startTimer(startedAt) {
+    stopTimer();
+    var element = document.getElementById("variant-timer");
+    if (!element) return;
+    var tick = function () {
+      element.textContent = formatDuration((Date.now() - startedAt) / 1000);
+    };
+    tick();
+    timerId = setInterval(tick, 1000);
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+      // Storage can be unavailable in a sandboxed preview; the app still works in memory.
+    }
+  }
+
+  function dateKey(offsetDays) {
+    var d = new Date();
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+
+  function touchStreak() {
+    var today = dateKey(0);
+    if (progress.lastDay !== today) {
+      progress.streak = progress.lastDay === dateKey(-1) ? (progress.streak || 0) + 1 : 1;
+      progress.lastDay = today;
+    }
+  }
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function shortQuestion(task, max) {
+    var limit = max || 140;
+    var text = String(task.question).split("\n")[0].trim();
+    return text.length > limit ? text.slice(0, limit - 1).trim() + "…" : text;
+  }
+
+  function levelLabel(level) {
+    return LEVEL_LABELS[String(level)] || "";
+  }
+
+  function plural(count, one, few, many) {
+    var value = Math.abs(count) % 100;
+    var last = value % 10;
+    if (value > 10 && value < 20) return many;
+    if (last > 1 && last < 5) return few;
+    if (last === 1) return one;
+    return many;
+  }
+
+  function tasksWord(count) {
+    return plural(count, "задание", "задания", "заданий");
+  }
+
+  function topicsWord(count) {
+    return plural(count, "тема", "темы", "тем");
+  }
+
+  function sectionsWord(count) {
+    return plural(count, "раздел", "раздела", "разделов");
+  }
+
+  function levelBadge(level) {
+    return '<span class="level level-' + level + '">' + levelLabel(level) + '</span>';
+  }
+
+  function difficultyPool(subject, difficulty) {
+    if (difficulty === "all" || difficulty === null || difficulty === undefined) {
+      return subject.tasks.slice();
+    }
+    var level = Number(difficulty);
+    return subject.tasks.filter(function (task) { return task.difficulty === level; });
+  }
+
+  function recentKey(subjectKey, difficulty) {
+    return subjectKey + ":" + String(difficulty);
+  }
+
+  function shuffle(items) {
+    var result = items.slice();
+    for (var i = result.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = result[i];
+      result[i] = result[j];
+      result[j] = temp;
+    }
+    return result;
+  }
+
+  function isAnswered(value) {
+    return value !== undefined && value !== null && String(value).trim() !== "";
+  }
+
+  function phraseFor(options, taskId) {
+    var sum = 0;
+    for (var i = 0; i < taskId.length; i += 1) {
+      sum += taskId.charCodeAt(i);
+    }
+    return options[sum % options.length];
+  }
+
+  function isCorrect(userAnswer, task) {
+    var normalize = function (value) {
+      return String(value).trim().toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[−–]/g, "-")
+        .replace(/,/g, ".")
+        .replace(/\s+/g, "");
+    };
+    var user = normalize(userAnswer);
+    var answer = normalize(task.answer);
+    if (!user) return false;
+    if (user === answer) return true;
+    if (task.type === "choice") return false;
+    var number = function (value) {
+      var match = value.match(/[-+]?\d+(?:\.\d+)?/);
+      return match ? parseFloat(match[0]) : null;
+    };
+    var a = number(user);
+    var b = number(answer);
+    return a !== null && b !== null && Math.abs(a - b) < 1e-6;
+  }
+
+  function recordAnswer(task, correct) {
+    var entry = progress.tasks[task.id] || { attempts: 0, correct: false };
+    entry.attempts += 1;
+    entry.correct = correct;
+    progress.tasks[task.id] = entry;
+    touchStreak();
+    progress.lastTask = task.id;
+    saveProgress();
+  }
+
+  function statsFor(subject) {
+    var solved = 0;
+    var correct = 0;
+    subject.tasks.forEach(function (task) {
+      var entry = progress.tasks[task.id];
+      if (entry && entry.attempts > 0) {
+        solved += 1;
+        if (entry.correct) correct += 1;
+      }
+    });
+    var total = subject.tasks.length;
+    return {
+      solved: solved,
+      correct: correct,
+      total: total,
+      accuracy: solved ? Math.round(correct * 100 / solved) : 0,
+      coverage: total ? Math.round(solved * 100 / total) : 0
+    };
+  }
+
+  function totalStats() {
+    var solved = 0;
+    var correct = 0;
+    SUBJECTS.forEach(function (subject) {
+      var stats = statsFor(subject);
+      solved += stats.solved;
+      correct += stats.correct;
+    });
+    var streak = 0;
+    if (progress.lastDay === dateKey(0) || progress.lastDay === dateKey(-1)) {
+      streak = progress.streak || 0;
+    }
+    return {
+      solved: solved,
+      correct: correct,
+      total: DATA.totalTasks,
+      accuracy: solved ? Math.round(correct * 100 / solved) : 0,
+      coverage: DATA.totalTasks ? Math.round(solved * 100 / DATA.totalTasks) : 0,
+      streak: streak
+    };
+  }
+
+  function setNav(routeName) {
+    document.querySelectorAll("[data-nav]").forEach(function (link) {
+      link.removeAttribute("aria-current");
+    });
+    var key = routeName === "stats"
+      ? "stats"
+      : (String(routeName).indexOf("variant") === 0 ? "variant" : "home");
+    var active = document.querySelector('[data-nav="' + key + '"]');
+    if (active) active.setAttribute("aria-current", "page");
+  }
+
+  function parseRoute() {
+    var raw = (location.hash || "").replace(/^#\/?/, "");
+    var parts = raw.split("/").filter(Boolean);
+    if (parts.length === 0) return { name: "home" };
+    if (parts[0] === "subject" && parts[1] && BY_KEY.has(parts[1])) {
+      return { name: "subject", subject: BY_KEY.get(parts[1]) };
+    }
+    if (parts[0] === "task" && parts[1] && TASKS.has(parts[1])) {
+      return { name: "task", task: TASKS.get(parts[1]) };
+    }
+    if (parts[0] === "theory" && parts[1] && BY_KEY.has(parts[1])) {
+      return { name: "theory", subject: BY_KEY.get(parts[1]) };
+    }
+    if (parts[0] === "variant") {
+      if (parts[1] === "run") return { name: "variant-run" };
+      if (parts[1] === "result") return { name: "variant-result" };
+      if (parts[1] && BY_KEY.has(parts[1])) {
+        return { name: "variant-builder", subject: BY_KEY.get(parts[1]) };
+      }
+      return { name: "variant-builder" };
+    }
+    if (parts[0] === "stats") return { name: "stats" };
+    return { name: "home" };
+  }
+
+  function render() {
+    stopTimer();
+    var route = parseRoute();
+    setNav(route.name);
+    if (route.name === "subject") {
+      document.title = route.subject.title + " — ЕГЭ-тренажёр";
+      renderSubject(route.subject);
+    } else if (route.name === "task") {
+      document.title = route.task.subjectTitle + ": " + route.task.topic + " — ЕГЭ-тренажёр";
+      renderTask(route.task);
+    } else if (route.name === "theory") {
+      document.title = "Теория: " + route.subject.title + " — ЕГЭ-тренажёр";
+      renderTheory(route.subject);
+    } else if (route.name === "variant-builder") {
+      document.title = "Тренировочный вариант — ЕГЭ-тренажёр";
+      renderVariantBuilder(route.subject || null);
+    } else if (route.name === "variant-run") {
+      document.title = "Вариант — ЕГЭ-тренажёр";
+      renderVariantRun();
+    } else if (route.name === "variant-result") {
+      document.title = "Результат варианта — ЕГЭ-тренажёр";
+      renderVariantResult();
+    } else if (route.name === "stats") {
+      document.title = "Статистика — ЕГЭ-тренажёр";
+      renderStats();
+    } else {
+      document.title = "ЕГЭ-тренажёр — подготовка к ЕГЭ";
+      renderHome();
+    }
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+
+  function renderHome() {
+    var stats = totalStats();
+    var last = progress.lastTask ? TASKS.get(progress.lastTask) : null;
+    var activeVariant = currentVariant && currentVariant.taskIds.every(function (id) {
+      return TASKS.has(id);
+    }) ? currentVariant : null;
+    var primaryHref = activeVariant ? "#/variant/run" : "#/variant";
+    var primaryText = activeVariant ? "Продолжить вариант" : "Собрать вариант";
+    var secondaryHref = last ? "#/task/" + last.id : "#/subject/russian";
+    var secondaryText = last ? "Продолжить: " + last.subjectTitle : "Начать с русского языка";
+    var subjectCards = SUBJECTS.map(function (subject) {
+      var s = statsFor(subject);
+      return '<a class="subject-card" href="#/subject/' + subject.key + '" data-subject="' + subject.key + '">' +
+        '<span class="subject-badge" aria-hidden="true">' + esc(subject.short) + '</span>' +
+        '<span class="subject-name">' + esc(subject.title) + '</span>' +
+        '<span class="subject-meta">' + subject.tasks.length + ' ' + tasksWord(subject.tasks.length) + ' · ' + subject.topics.length + ' ' + topicsWord(subject.topics.length) + '</span>' +
+        '<span class="subject-progress"><span class="bar"><span style="width:' + s.coverage + '%"></span></span><span>' + s.coverage + '%</span></span>' +
+        '</a>';
+    }).join("");
+
+    main.innerHTML =
+      '<section class="hero">' +
+        '<div>' +
+          '<p class="kicker">Тренажёр ЕГЭ · ' + DATA.totalTasks + ' заданий</p>' +
+          '<h1>Готовьтесь к ЕГЭ в своём темпе.</h1>' +
+          '<p class="lead">16 предметов, уровни сложности и тренировочные варианты. Ответы проверяются после завершения — как на экзамене.</p>' +
+          '<div class="hero-actions">' +
+            '<a class="btn primary" id="start-btn" href="' + primaryHref + '">' + esc(primaryText) + '</a>' +
+            '<a class="btn" href="' + secondaryHref + '">' + esc(secondaryText) + '</a>' +
+            '<a class="btn" href="#/stats">Моя статистика</a>' +
+          '</div>' +
+        '</div>' +
+        '<aside class="progress-card" aria-label="Ваш прогресс">' +
+          '<p class="section-label">Покрытие банка</p>' +
+          '<div class="ring" style="--p:' + stats.coverage + '"><span>' + stats.coverage + '%</span></div>' +
+          '<p class="progress-caption">Решено <strong>' + stats.solved + '</strong> из ' + stats.total + '</p>' +
+          '<p class="progress-caption">Точность <strong>' + (stats.solved ? stats.accuracy + '%' : '—') + '</strong></p>' +
+          '<p class="progress-caption">Вариантов: <strong>' + (progress.variants || []).length + '</strong></p>' +
+        '</aside>' +
+      '</section>' +
+      '<section aria-labelledby="subjects-title">' +
+        '<div class="section-head"><h2 id="subjects-title">Предметы</h2><p>Выберите предмет и тему</p></div>' +
+        '<div class="subject-grid">' + subjectCards + '</div>' +
+      '</section>';
+  }
+
+  function renderSubject(subject) {
+    if (ui.subjectKey !== subject.key) {
+      ui.topic = "all";
+      ui.subjectKey = subject.key;
+    }
+    var stats = statsFor(subject);
+    var tasks = ui.topic === "all"
+      ? subject.tasks
+      : subject.tasks.filter(function (task) { return task.topic === ui.topic; });
+
+    var chips = ['<button class="chip" type="button" data-topic="all" aria-pressed="' + (ui.topic === "all") + '">Все темы · ' + subject.tasks.length + '</button>'];
+    subject.topics.forEach(function (topic) {
+      var count = subject.tasks.filter(function (task) { return task.topic === topic; }).length;
+      chips.push('<button class="chip" type="button" data-topic="' + esc(topic) + '" aria-pressed="' + (ui.topic === topic) + '">' + esc(topic) + ' · ' + count + '</button>');
+    });
+
+    var rows = tasks.map(function (task) {
+      var entry = progress.tasks[task.id];
+      var status = entry && entry.attempts ? (entry.correct ? "correct" : "wrong") : "";
+      return '<a class="task-row" href="#/task/' + task.id + '" data-task="' + task.id + '">' +
+        '<span class="status-dot ' + status + '" aria-hidden="true"></span>' +
+        '<span><span class="task-topic">' + esc(task.topic) + '</span><span class="task-question">' + esc(shortQuestion(task)) + '</span></span>' +
+        '<span class="task-side">' + levelBadge(task.difficulty) + '<span class="task-type">' + (task.type === "choice" ? "Выбор варианта" : "Ввод ответа") + '</span></span>' +
+        '</a>';
+    }).join("");
+
+    main.innerHTML =
+      '<div class="page-head">' +
+        '<a class="back" href="#/">Все предметы</a>' +
+        '<h1>' + esc(subject.title) + '</h1>' +
+        '<p class="page-meta">' + subject.tasks.length + ' ' + tasksWord(subject.tasks.length) + ' · ' + subject.topics.length + ' ' + topicsWord(subject.topics.length) + ' · ' + subject.theory.length + ' ' + sectionsWord(subject.theory.length) + ' теории</p>' +
+        '<div class="page-actions">' +
+          '<a class="btn primary" href="#/variant/' + subject.key + '">Собрать вариант</a>' +
+          '<a class="btn" href="#/theory/' + subject.key + '">Теория</a>' +
+          '<a class="btn" href="#/stats">Статистика</a>' +
+        '</div>' +
+        '<p class="mini-line">Решено ' + stats.solved + ' из ' + stats.total + ' · точность ' + (stats.solved ? stats.accuracy + "%" : "—") + '</p>' +
+        '<p class="mini-line">Свободная практика проверяет сразу. В варианте ответы проверяются после завершения.</p>' +
+      '</div>' +
+      '<div class="chips" role="group" aria-label="Фильтр по темам">' + chips.join("") + '</div>' +
+      '<div class="task-list">' + (rows || '<div class="empty">В этой теме пока нет заданий.</div>') + '</div>';
+
+    main.querySelectorAll("[data-topic]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        ui.topic = button.getAttribute("data-topic");
+        renderSubject(subject);
+      });
+    });
+  }
+
+  function renderVariantBuilder(subjectFromRoute) {
+    var subject = subjectFromRoute
+      || BY_KEY.get(ui.variantSubject)
+      || BY_KEY.get((progress.lastVariant && progress.lastVariant.subjectKey) || "russian");
+    ui.variantSubject = subject.key;
+
+    var counts = { all: subject.tasks.length };
+    LEVELS.forEach(function (level) {
+      counts[level] = subject.tasks.filter(function (task) { return task.difficulty === level; }).length;
+    });
+
+    if (ui.variantDifficulty !== "all" && !counts[ui.variantDifficulty]) {
+      ui.variantDifficulty = "all";
+    }
+    var pool = difficultyPool(subject, ui.variantDifficulty);
+    if (!pool.length) {
+      ui.variantDifficulty = "all";
+      pool = subject.tasks.slice();
+    }
+
+    var lengthOptions = [5, 10, 15].filter(function (n) { return n < pool.length; });
+    if (pool.length) lengthOptions.push(pool.length);
+    lengthOptions = lengthOptions.filter(function (n, index, array) {
+      return array.indexOf(n) === index;
+    }).sort(function (a, b) { return a - b; });
+
+    if (lengthOptions.indexOf(ui.variantLength) === -1) {
+      ui.variantLength = pool.length <= 5 ? pool.length : Math.min(10, pool.length);
+    }
+
+    var subjectOptions = SUBJECTS.map(function (item) {
+      return '<option value="' + item.key + '"' + (item.key === subject.key ? " selected" : "") + '>' + esc(item.title) + '</option>';
+    }).join("");
+
+    var difficultyButtons = ['<button class="chip" type="button" data-difficulty="all" aria-pressed="' + (ui.variantDifficulty === "all") + '">Любой · ' + counts.all + '</button>'];
+    LEVELS.forEach(function (level) {
+      var disabled = counts[level] ? "" : " disabled";
+      difficultyButtons.push('<button class="chip" type="button" data-difficulty="' + level + '" aria-pressed="' + (ui.variantDifficulty === String(level)) + '"' + disabled + '>' + levelLabel(level) + ' · ' + counts[level] + '</button>');
+    });
+
+    var lengthButtons = lengthOptions.map(function (n) {
+      var label = n === pool.length ? "Все " + n : n + " заданий";
+      return '<button class="chip" type="button" data-length="' + n + '" aria-pressed="' + (ui.variantLength === n) + '">' + label + '</button>';
+    }).join("");
+
+    var resume = "";
+    if (currentVariant && currentVariant.taskIds.every(function (id) { return TASKS.has(id); })) {
+      var activeSubject = BY_KEY.get(currentVariant.subjectKey);
+      var answered = currentVariant.taskIds.filter(function (id) {
+        return isAnswered(currentVariant.answers[id]);
+      }).length;
+      resume = '<div class="resume-banner"><p>Незавершённый вариант: <strong>' + esc(activeSubject.title) + '</strong> · ' + answered + ' из ' + currentVariant.taskIds.length + ' отвечено.</p><a class="btn primary" href="#/variant/run">Продолжить</a></div>';
+    }
+
+    var levelText = ui.variantDifficulty === "all" ? "любой уровень" : levelLabel(ui.variantDifficulty).toLowerCase();
+    var startDisabled = pool.length ? "" : " disabled";
+    var startLabel = currentVariant ? "Начать новый вариант" : "Начать вариант";
+    var replaceNote = currentVariant ? " · текущий вариант будет заменён" : "";
+
+    main.innerHTML =
+      '<div class="page-head">' +
+        '<a class="back" href="#/">Все предметы</a>' +
+        '<h1>Тренировочный вариант</h1>' +
+        '<p class="page-meta">Ответы проверяются после завершения. Следующий вариант по возможности соберётся из других заданий.</p>' +
+      '</div>' +
+      '<div class="builder">' +
+        resume +
+        '<div class="builder-panel">' +
+          '<div class="builder-group">' +
+            '<h2>Предмет</h2>' +
+            '<select class="select" id="builder-subject">' + subjectOptions + '</select>' +
+          '</div>' +
+          '<div class="builder-group">' +
+            '<h2>Уровень сложности</h2>' +
+            '<div class="builder-chips">' + difficultyButtons.join("") + '</div>' +
+            '<p class="builder-note">Уровни показывают ориентировочную сложность задания.</p>' +
+          '</div>' +
+          '<div class="builder-group">' +
+            '<h2>Количество заданий</h2>' +
+            '<div class="builder-chips">' + lengthButtons + '</div>' +
+          '</div>' +
+          '<div class="builder-summary">' +
+            '<div><strong>' + esc(subject.title) + '</strong><p class="builder-note">' + levelText + ' · ' + pool.length + ' ' + tasksWord(pool.length) + ' в банке' + replaceNote + '</p></div>' +
+            '<button class="btn primary" id="start-variant" type="button"' + startDisabled + '>' + startLabel + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById("builder-subject").addEventListener("change", function (event) {
+      location.hash = "#/variant/" + event.target.value;
+    });
+
+    main.querySelectorAll("[data-difficulty]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        ui.variantDifficulty = button.getAttribute("data-difficulty");
+        renderVariantBuilder(subject);
+      });
+    });
+
+    main.querySelectorAll("[data-length]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        ui.variantLength = Number(button.getAttribute("data-length"));
+        renderVariantBuilder(subject);
+      });
+    });
+
+    document.getElementById("start-variant").addEventListener("click", function () {
+      startVariant(subject.key, ui.variantDifficulty, ui.variantLength);
+    });
+  }
+
+  function startVariant(subjectKey, difficulty, length) {
+    var subject = BY_KEY.get(subjectKey);
+    if (!subject) return;
+    var pool = difficultyPool(subject, difficulty);
+    if (!pool.length) return;
+    var count = Math.max(1, Math.min(Number(length) || pool.length, pool.length));
+    var key = recentKey(subject.key, difficulty);
+    var recent = Array.isArray(progress.recent[key]) ? progress.recent[key] : [];
+    var fresh = pool.filter(function (task) { return recent.indexOf(task.id) === -1; });
+    var selected = shuffle(fresh).slice(0, count);
+    if (selected.length < count) {
+      var selectedNow = selected.map(function (task) { return task.id; });
+      var rest = pool
+        .filter(function (task) { return selectedNow.indexOf(task.id) === -1; })
+        .sort(function (a, b) { return recent.indexOf(a.id) - recent.indexOf(b.id); });
+      selected = selected.concat(rest.slice(0, count - selected.length));
+    }
+    selected = shuffle(selected);
+
+    var selectedIds = selected.map(function (task) { return task.id; });
+    var updatedRecent = recent.concat(selectedIds).filter(function (id, index, array) {
+      return array.indexOf(id) === index && pool.some(function (task) { return task.id === id; });
+    });
+    var recentLimit = Math.max(pool.length - 1, 1);
+    progress.recent[key] = updatedRecent.slice(-recentLimit);
+    saveProgress();
+
+    currentVariant = {
+      id: Date.now().toString(36),
+      subjectKey: subject.key,
+      difficulty: String(difficulty),
+      length: selected.length,
+      taskIds: selected.map(function (task) { return task.id; }),
+      answers: {},
+      index: 0,
+      startedAt: Date.now()
+    };
+    saveVariant();
+    ui.variantSubject = subject.key;
+    ui.variantDifficulty = String(difficulty);
+    ui.variantLength = count;
+    location.hash = "#/variant/run";
+  }
+
+  function renderVariantRun() {
+    stopTimer();
+    if (!currentVariant) {
+      location.replace("#/variant");
+      return;
+    }
+    var tasks = currentVariant.taskIds.map(function (id) { return TASKS.get(id); }).filter(Boolean);
+    if (tasks.length !== currentVariant.taskIds.length) {
+      clearVariant();
+      location.replace("#/variant");
+      return;
+    }
+    var subject = BY_KEY.get(currentVariant.subjectKey);
+    if (!subject) {
+      clearVariant();
+      location.replace("#/variant");
+      return;
+    }
+    if (!currentVariant.answers || typeof currentVariant.answers !== "object") {
+      currentVariant.answers = {};
+    }
+    var index = Math.min(Math.max(Number(currentVariant.index) || 0, 0), tasks.length - 1);
+    currentVariant.index = index;
+    var task = tasks[index];
+    var saved = currentVariant.answers[task.id];
+    var answeredCount = tasks.filter(function (item) {
+      return isAnswered(currentVariant.answers[item.id]);
+    }).length;
+    var difficultyText = currentVariant.difficulty === "all"
+      ? "любой уровень"
+      : levelLabel(currentVariant.difficulty).toLowerCase();
+
+    var answerArea;
+    if (task.type === "choice") {
+      answerArea = '<div class="options" id="options">' +
+        task.options.map(function (option, optionIndex) {
+          var selected = saved === option;
+          return '<button class="option" type="button" data-index="' + optionIndex + '" aria-pressed="' + selected + '">' +
+            '<span class="option-letter">' + "АБВГД".charAt(optionIndex) + '</span><span>' + esc(option) + '</span>' +
+            '</button>';
+        }).join("") +
+        '</div>';
+    } else {
+      answerArea = '<div class="input-row">' +
+        '<label class="sr-only" for="variant-answer">Ответ</label>' +
+        '<input class="input" id="variant-answer" type="text" autocomplete="off" value="' + esc(saved || "") + '" placeholder="Введите ответ">' +
+        '</div>';
+    }
+
+    var sheet = tasks.map(function (item, taskIndex) {
+      var answered = isAnswered(currentVariant.answers[item.id]);
+      return '<button class="sheet-btn' + (answered ? " answered" : "") + (taskIndex === index ? " current" : "") + '" type="button" data-jump="' + taskIndex + '" aria-label="Задание ' + (taskIndex + 1) + '">' + (taskIndex + 1) + '</button>';
+    }).join("");
+
+    main.innerHTML =
+      '<div class="variant-head">' +
+        '<div>' +
+          '<p class="kicker">Тренировочный вариант</p>' +
+          '<h1>' + esc(subject.title) + '</h1>' +
+          '<p class="page-meta">' + difficultyText + ' · ' + tasks.length + ' ' + tasksWord(tasks.length) + ' · ответы проверятся после завершения</p>' +
+        '</div>' +
+        '<div class="variant-status">' +
+          '<span class="timer" id="variant-timer">00:00</span>' +
+          '<button class="btn primary" id="finish-btn" type="button">Завершить</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="variant-shell">' +
+        '<div class="variant-main">' +
+          '<div class="finish-warning" id="finish-warning" hidden>' +
+            '<p id="finish-warning-text"></p>' +
+            '<button class="btn primary" id="finish-confirm" type="button">Проверить вариант</button>' +
+            '<button class="btn" id="finish-cancel" type="button">Вернуться</button>' +
+          '</div>' +
+          '<div class="variant-progress"><span>Задание ' + (index + 1) + ' из ' + tasks.length + '</span><span id="answered-count">' + answeredCount + ' отвечено</span></div>' +
+          '<article class="variant-card">' +
+            '<div class="task-meta">' +
+              '<span class="pill">Задание ' + (index + 1) + '</span>' +
+              '<span class="pill subtle">' + esc(task.topic) + '</span>' +
+              levelBadge(task.difficulty) +
+            '</div>' +
+            '<h2 class="question">' + esc(task.question) + '</h2>' +
+            answerArea +
+            '<div class="variant-nav">' +
+              '<button class="btn" id="prev-task" type="button"' + (index === 0 ? " disabled" : "") + '>Назад</button>' +
+              '<button class="btn" id="next-task" type="button"' + (index === tasks.length - 1 ? " disabled" : "") + '>Далее</button>' +
+            '</div>' +
+          '</article>' +
+        '</div>' +
+        '<aside class="answer-sheet">' +
+          '<p class="section-label">Ответы</p>' +
+          '<div class="sheet-grid" id="sheet-grid">' + sheet + '</div>' +
+          '<p class="sheet-note">Ответы можно менять до завершения. Проверка — после.</p>' +
+        '</aside>' +
+      '</div>';
+
+    startTimer(currentVariant.startedAt);
+    var finishArmed = false;
+    var finishButton = document.getElementById("finish-btn");
+    var finishWarning = document.getElementById("finish-warning");
+
+    function updateStatus() {
+      var count = tasks.filter(function (item) {
+        return isAnswered(currentVariant.answers[item.id]);
+      }).length;
+      var countElement = document.getElementById("answered-count");
+      if (countElement) countElement.textContent = count + " отвечено";
+      document.querySelectorAll("[data-jump]").forEach(function (button, taskIndex) {
+        button.classList.toggle("answered", isAnswered(currentVariant.answers[tasks[taskIndex].id]));
+      });
+      if (!finishWarning.hidden) {
+        var left = tasks.length - count;
+        if (left > 0) {
+          document.getElementById("finish-warning-text").textContent = "Без ответа: " + left + ". Ответы можно изменить до проверки.";
+        } else {
+          finishWarning.hidden = true;
+          finishArmed = false;
+          finishButton.textContent = "Завершить";
+        }
+      }
+    }
+
+    var options = Array.prototype.slice.call(document.querySelectorAll(".option"));
+    options.forEach(function (button) {
+      button.addEventListener("click", function () {
+        currentVariant.answers[task.id] = task.options[Number(button.getAttribute("data-index"))];
+        saveVariant();
+        options.forEach(function (item) {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        updateStatus();
+      });
+    });
+
+    var input = document.getElementById("variant-answer");
+    if (input) {
+      input.addEventListener("input", function () {
+        currentVariant.answers[task.id] = input.value;
+        saveVariant();
+        updateStatus();
+      });
+    }
+
+    document.getElementById("prev-task").addEventListener("click", function () {
+      if (currentVariant.index > 0) {
+        currentVariant.index -= 1;
+        saveVariant();
+        renderVariantRun();
+        window.scrollTo(0, 0);
+      }
+    });
+
+    document.getElementById("next-task").addEventListener("click", function () {
+      if (currentVariant.index < tasks.length - 1) {
+        currentVariant.index += 1;
+        saveVariant();
+        renderVariantRun();
+        window.scrollTo(0, 0);
+      }
+    });
+
+    main.querySelectorAll("[data-jump]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        currentVariant.index = Number(button.getAttribute("data-jump"));
+        saveVariant();
+        renderVariantRun();
+        window.scrollTo(0, 0);
+      });
+    });
+
+    finishButton.addEventListener("click", function () {
+      if (!currentVariant) return;
+      var unanswered = tasks.filter(function (item) {
+        return !isAnswered(currentVariant.answers[item.id]);
+      }).length;
+      if (unanswered && !finishArmed) {
+        finishArmed = true;
+        finishWarning.hidden = false;
+        document.getElementById("finish-warning-text").textContent = "Без ответа: " + unanswered + ". Ответы можно изменить до проверки.";
+        finishButton.textContent = "Проверить вариант";
+        return;
+      }
+      finalizeVariant();
+    });
+
+    document.getElementById("finish-confirm").addEventListener("click", finalizeVariant);
+    document.getElementById("finish-cancel").addEventListener("click", function () {
+      finishArmed = false;
+      finishWarning.hidden = true;
+      finishButton.textContent = "Завершить";
+    });
+  }
+
+  function finalizeVariant() {
+    if (!currentVariant) {
+      location.replace("#/variant");
+      return;
+    }
+    var tasks = currentVariant.taskIds.map(function (id) { return TASKS.get(id); }).filter(Boolean);
+    if (!tasks.length) {
+      clearVariant();
+      location.replace("#/variant");
+      return;
+    }
+    var results = tasks.map(function (task) {
+      var raw = currentVariant.answers[task.id];
+      var answered = isAnswered(raw);
+      return {
+        taskId: task.id,
+        userAnswer: answered ? String(raw) : "",
+        answered: answered,
+        correct: answered && isCorrect(raw, task)
+      };
+    });
+    var correct = results.filter(function (item) { return item.correct; }).length;
+    var answered = results.filter(function (item) { return item.answered; }).length;
+    var duration = Math.max(0, Math.round((Date.now() - currentVariant.startedAt) / 1000));
+    var summary = {
+      subjectKey: currentVariant.subjectKey,
+      difficulty: currentVariant.difficulty,
+      length: tasks.length,
+      correct: correct,
+      answered: answered,
+      duration: duration,
+      finishedAt: new Date().toISOString()
+    };
+
+    results.forEach(function (item) {
+      if (!item.answered) return;
+      var entry = progress.tasks[item.taskId] || { attempts: 0, correct: false };
+      entry.attempts += 1;
+      entry.correct = item.correct;
+      progress.tasks[item.taskId] = entry;
+    });
+    if (answered) {
+      touchStreak();
+      var lastAnswered = results.filter(function (item) { return item.answered; }).pop();
+      progress.lastTask = lastAnswered.taskId;
+    }
+
+    progress.variants = [summary].concat(progress.variants || []).slice(0, 20);
+    progress.lastVariant = Object.assign({}, summary, {
+      taskIds: currentVariant.taskIds.slice(),
+      results: results
+    });
+    saveProgress();
+    stopTimer();
+    clearVariant();
+    location.hash = "#/variant/result";
+  }
+
+  function renderVariantResult() {
+    var result = progress.lastVariant;
+    if (!result || !result.taskIds || !result.results || !result.taskIds.length) {
+      location.replace("#/variant");
+      return;
+    }
+    var subject = BY_KEY.get(result.subjectKey);
+    var tasks = result.taskIds.map(function (id) { return TASKS.get(id); });
+    if (!subject || tasks.some(function (task) { return !task; })) {
+      location.replace("#/variant");
+      return;
+    }
+    var wrong = result.results.filter(function (item) { return !item.correct; });
+    var right = result.results.filter(function (item) { return item.correct; });
+    var percent = result.length ? Math.round(result.correct * 100 / result.length) : 0;
+    var verdict = percent >= 80 ? "Отличный результат" : percent >= 60 ? "Хороший результат" : "Есть над чем поработать";
+    var difficultyText = result.difficulty === "all" ? "любой уровень" : levelLabel(result.difficulty).toLowerCase();
+
+    var wrongHtml = wrong.map(function (item) {
+      var index = result.taskIds.indexOf(item.taskId);
+      var task = TASKS.get(item.taskId);
+      return '<article class="review-item">' +
+        '<div class="review-head"><span>Задание ' + (index + 1) + '</span>' + levelBadge(task.difficulty) + '<span class="pill subtle">' + esc(task.topic) + '</span></div>' +
+        '<p class="review-q">' + esc(task.question) + '</p>' +
+        '<p class="review-line"><span>Ваш ответ:</span> <b>' + (item.answered ? esc(item.userAnswer) : "нет ответа") + '</b></p>' +
+        '<p class="review-line"><span>Правильный ответ:</span> <b>' + esc(task.answer) + '</b></p>' +
+        '<p class="review-explanation">' + esc(task.explanation) + '</p>' +
+        '<a class="review-link" href="#/task/' + task.id + '">Открыть задание с разбором</a>' +
+        '</article>';
+    }).join("");
+
+    var rightHtml = right.map(function (item) {
+      var index = result.taskIds.indexOf(item.taskId);
+      var task = TASKS.get(item.taskId);
+      return '<li>Задание ' + (index + 1) + ' · ' + esc(task.topic) + ' — ' + esc(shortQuestion(task, 90)) + '</li>';
+    }).join("");
+
+    main.innerHTML =
+      '<div class="page-head">' +
+        '<a class="back" href="#/subject/' + subject.key + '">К предмету</a>' +
+        '<h1>Вариант завершён</h1>' +
+        '<p class="page-meta">' + esc(subject.title) + ' · ' + difficultyText + ' · ' + result.length + ' ' + tasksWord(result.length) + '</p>' +
+      '</div>' +
+      '<div class="score-card">' +
+        '<div class="score-big">' + result.correct + '<small> / ' + result.length + '</small></div>' +
+        '<div class="score-meta">' +
+          '<p class="score-verdict">' + verdict + '</p>' +
+          '<p>' + percent + '% правильных · ' + result.answered + ' отвечено · ' + formatDuration(result.duration) + '</p>' +
+          '<p>Разбор ошибок уже доступен ниже. Новый вариант по возможности соберётся из других заданий.</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="result-actions">' +
+        '<button class="btn primary" id="new-variant-btn" type="button">Новый вариант</button>' +
+        (wrong.length ? '<button class="btn" id="review-btn" type="button">Разобрать ошибки</button>' : '') +
+        '<a class="btn" href="#/subject/' + subject.key + '">К предмету</a>' +
+      '</div>' +
+      '<h2 class="subhead" id="errors">Ошибки (' + wrong.length + ')</h2>' +
+      (wrong.length ? '<div class="review-list">' + wrongHtml + '</div>' : '<div class="empty">Ошибок нет. Все задания решены верно.</div>') +
+      (right.length ? '<details class="review-correct"><summary>Верные задания (' + right.length + ')</summary><ul>' + rightHtml + '</ul></details>' : '');
+
+    document.getElementById("new-variant-btn").addEventListener("click", function () {
+      startVariant(result.subjectKey, result.difficulty, result.length);
+    });
+    var reviewButton = document.getElementById("review-btn");
+    if (reviewButton) {
+      reviewButton.addEventListener("click", function () {
+        var target = document.getElementById("errors");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  function renderTask(task) {
+    var subject = BY_KEY.get(task.subjectKey);
+    var prior = progress.tasks[task.id];
+    var priorLine = prior && prior.attempts
+      ? '<p class="prior">Предыдущая попытка: ' + (prior.correct ? "верно" : "неверно") + '. Можно попробовать снова.</p>'
+      : "";
+
+    var answerArea;
+    if (task.type === "choice") {
+      answerArea = '<div class="options" id="options">' +
+        task.options.map(function (option, index) {
+          var letter = "АБВГД".charAt(index);
+          return '<button class="option" type="button" data-index="' + index + '" aria-pressed="false">' +
+            '<span class="option-letter">' + letter + '</span><span>' + esc(option) + '</span>' +
+            '</button>';
+        }).join("") +
+        '</div>';
+    } else {
+      answerArea = '<div class="input-row">' +
+        '<label class="sr-only" for="answer-input">Ответ</label>' +
+        '<input class="input" id="answer-input" type="text" autocomplete="off" placeholder="Введите ответ">' +
+        '</div>';
+    }
+
+    main.innerHTML =
+      '<div class="task-wrap">' +
+        '<a class="back" href="#/subject/' + subject.key + '">К списку заданий</a>' +
+        '<article class="task-card">' +
+          '<div class="task-meta">' +
+            '<span class="pill">' + esc(subject.title) + '</span>' +
+            '<span class="pill subtle">' + esc(task.topic) + '</span>' +
+            '<span class="pill subtle">' + (task.type === "choice" ? "Выбор варианта" : "Ввод ответа") + '</span>' +
+            levelBadge(task.difficulty) +
+          '</div>' +
+          '<h1 class="question">' + esc(task.question) + '</h1>' +
+          priorLine +
+          guideHtml(task, subject) +
+          answerArea +
+          '<div class="actions" id="actions">' +
+            '<button class="btn primary" id="check-btn" type="button" disabled>Проверить</button>' +
+            '<button class="btn" id="hint-btn" type="button" aria-expanded="false">Подсказка</button>' +
+            '<button class="btn ghost" id="skip-btn" type="button">Пропустить</button>' +
+          '</div>' +
+          '<div class="hint" id="hint-panel" hidden>' + esc(task.hint) + '</div>' +
+          '<div class="result" id="result" aria-live="polite" hidden></div>' +
+          '<div class="actions" id="after-actions" hidden>' +
+            '<a class="btn primary" id="next-btn" href="#">Следующее задание</a>' +
+            '<a class="btn" href="#/subject/' + subject.key + '">К списку</a>' +
+          '</div>' +
+        '</article>' +
+      '</div>';
+
+    bindTask(task, subject);
+  }
+
+  function guideHtml(task, subject) {
+    var guide = subject.guide;
+    var siblings = subject.tasks.filter(function (candidate) {
+      return candidate.topic === task.topic && candidate.id !== task.id;
+    });
+    var example;
+    if (siblings.length) {
+      var sibling = siblings[0];
+      example = {
+        label: "Пример из этой темы",
+        question: sibling.question,
+        answer: sibling.answer,
+        solution: sibling.explanation
+      };
+    } else {
+      example = {
+        label: "Пример по предмету",
+        question: guide.exampleProblem,
+        answer: null,
+        solution: guide.exampleSolution
+      };
+    }
+    var answerLine = example.answer ? '<p class="a"><strong>Ответ:</strong> ' + esc(example.answer) + '</p>' : "";
+    var video = guide.videoUrl
+      ? '<p class="a"><a href="' + esc(guide.videoUrl) + '" target="_blank" rel="noopener">Видеоразбор</a></p>'
+      : "";
+    return '<details class="guide">' +
+      '<summary>Как решать: алгоритм и пример</summary>' +
+      '<div class="guide-body">' +
+        '<ol>' + guide.steps.map(function (step) { return '<li>' + esc(step) + '</li>'; }).join("") + '</ol>' +
+        '<div class="example">' +
+          '<p class="label">' + example.label + '</p>' +
+          '<p class="q">' + esc(example.question) + '</p>' +
+          answerLine +
+          '<p class="a"><strong>Решение:</strong> ' + esc(example.solution) + '</p>' +
+        '</div>' +
+        video +
+      '</div>' +
+    '</details>';
+  }
+
+  function bindTask(task, subject) {
+    var checkButton = document.getElementById("check-btn");
+    var hintButton = document.getElementById("hint-btn");
+    var hintPanel = document.getElementById("hint-panel");
+    var skipButton = document.getElementById("skip-btn");
+    var result = document.getElementById("result");
+    var afterActions = document.getElementById("after-actions");
+    var nextButton = document.getElementById("next-btn");
+    var options = Array.prototype.slice.call(document.querySelectorAll(".option"));
+    var input = document.getElementById("answer-input");
+    var selected = null;
+    var finished = false;
+
+    function enableCheck() {
+      if (finished) return;
+      var hasAnswer = task.type === "choice" ? selected !== null : input && input.value.trim() !== "";
+      checkButton.disabled = !hasAnswer;
+    }
+
+    function markOptions() {
+      options.forEach(function (option, index) {
+        var text = task.options[index];
+        option.disabled = true;
+        option.setAttribute("aria-pressed", String(index === selected));
+        if (text === task.answer) option.classList.add("correct");
+        if (index === selected && text !== task.answer) option.classList.add("wrong");
+      });
+    }
+
+    function showResult(kind, correct) {
+      finished = true;
+      checkButton.hidden = true;
+      skipButton.hidden = true;
+      if (input) input.disabled = true;
+      if (task.type === "choice") markOptions();
+      if (task.type === "input" && input) input.blur();
+
+      result.hidden = false;
+      result.className = "result " + kind;
+      if (kind === "correct") {
+        result.innerHTML = '<h2>' + esc(phraseFor(CORRECT_PHRASES, task.id)) + '</h2><p>' + esc(task.explanation) + '</p>';
+      } else if (kind === "wrong") {
+        result.innerHTML = '<h2>' + esc(phraseFor(WRONG_PHRASES, task.id)) + '</h2><p class="answer-line">Правильный ответ: ' + esc(task.answer) + '</p><p>' + esc(task.explanation) + '</p>';
+      } else {
+        result.innerHTML = '<h2>' + esc(phraseFor(SKIPPED_PHRASES, task.id)) + '</h2><p class="answer-line">' + esc(task.answer) + '</p><p>' + esc(task.explanation) + '</p>';
+      }
+      afterActions.hidden = false;
+
+      var index = subject.tasks.findIndex(function (candidate) { return candidate.id === task.id; });
+      var next = subject.tasks[(index + 1) % subject.tasks.length];
+      if (next.id === task.id) {
+        var alternative = subject.tasks.find(function (candidate) { return candidate.id !== task.id; });
+        if (alternative) next = alternative;
+      }
+      nextButton.href = "#/task/" + next.id;
+      if (correct !== null) recordAnswer(task, correct);
+    }
+
+    function check() {
+      if (finished) return;
+      var userAnswer = task.type === "choice" ? task.options[selected] : input.value;
+      if (userAnswer === null || !String(userAnswer).trim()) return;
+      var correct = isCorrect(userAnswer, task);
+      showResult(correct ? "correct" : "wrong", correct);
+    }
+
+    options.forEach(function (option, index) {
+      option.addEventListener("click", function () {
+        if (finished) return;
+        selected = index;
+        options.forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
+        option.setAttribute("aria-pressed", "true");
+        enableCheck();
+      });
+    });
+
+    if (input) {
+      input.addEventListener("input", enableCheck);
+      input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          if (!checkButton.disabled) check();
+        }
+      });
+      input.focus();
+    }
+
+    checkButton.addEventListener("click", check);
+    skipButton.addEventListener("click", function () {
+      if (finished) return;
+      selected = null;
+      showResult("skipped", null);
+    });
+    hintButton.addEventListener("click", function () {
+      var open = hintPanel.hidden;
+      hintPanel.hidden = !open;
+      hintButton.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  function renderTheory(subject) {
+    var items = subject.theory.map(function (section, index) {
+      return '<details class="theory-item"' + (index === 0 ? " open" : "") + '>' +
+        '<summary>' + esc(section.topic) + '</summary>' +
+        '<div>' + esc(section.text) + '</div>' +
+        '</details>';
+    }).join("");
+    main.innerHTML =
+      '<div class="page-head">' +
+        '<a class="back" href="#/subject/' + subject.key + '">К заданиям</a>' +
+        '<h1>' + esc(subject.title) + ': теория</h1>' +
+        '<p class="page-meta">Короткие памятки по ключевым темам</p>' +
+      '</div>' +
+      '<div class="theory-list">' + items + '</div>';
+  }
+
+  function renderStats() {
+    var stats = totalStats();
+    var variants = progress.variants || [];
+    var rows = SUBJECTS.map(function (subject) {
+      var s = statsFor(subject);
+      return '<div class="stat-row">' +
+        '<span>' + esc(subject.title) + '</span>' +
+        '<span class="bar"><span style="width:' + s.coverage + '%"></span></span>' +
+        '<span class="num">' + s.solved + '/' + s.total + ' · ' + (s.solved ? s.accuracy + '%' : '—') + '</span>' +
+        '</div>';
+    }).join("");
+    var historyRows = variants.map(function (item) {
+      var subject = BY_KEY.get(item.subjectKey);
+      var percent = item.length ? Math.round(item.correct * 100 / item.length) : 0;
+      var date = new Date(item.finishedAt);
+      var dateText = isNaN(date.getTime()) ? "" : date.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+      var level = item.difficulty === "all" ? "любой уровень" : levelLabel(item.difficulty);
+      return '<div class="history-row">' +
+        '<span>' + esc(subject ? subject.title : "Предмет") + '<span class="muted"> · ' + level + ' · ' + dateText + '</span></span>' +
+        '<span class="score">' + item.correct + '/' + item.length + ' · ' + percent + '%</span>' +
+        '</div>';
+    }).join("");
+
+    main.innerHTML =
+      '<div class="page-head">' +
+        '<a class="back" href="#/">Все предметы</a>' +
+        '<h1>Статистика</h1>' +
+        '<p class="page-meta">Прогресс и история вариантов сохраняются в этом браузере</p>' +
+        '<div class="page-actions"><a class="btn primary" href="#/variant">Собрать вариант</a></div>' +
+      '</div>' +
+      '<div class="stat-grid">' +
+        '<div class="stat-card"><span class="stat-label">Решено</span><span class="stat-value">' + stats.solved + '</span></div>' +
+        '<div class="stat-card"><span class="stat-label">Правильно</span><span class="stat-value">' + stats.correct + '</span></div>' +
+        '<div class="stat-card"><span class="stat-label">Точность</span><span class="stat-value">' + (stats.solved ? stats.accuracy + '%' : '—') + '</span></div>' +
+        '<div class="stat-card"><span class="stat-label">Серия дней</span><span class="stat-value">' + stats.streak + '</span></div>' +
+        '<div class="stat-card"><span class="stat-label">Вариантов</span><span class="stat-value">' + variants.length + '</span></div>' +
+      '</div>' +
+      '<h2 class="subhead">Тренировочные варианты</h2>' +
+      (variants.length
+        ? '<div class="variant-history">' + historyRows + '</div>'
+        : '<div class="empty">Пока нет завершённых вариантов. Соберите первый — ответы проверятся после завершения.</div>') +
+      '<h2 class="subhead">По предметам</h2>' +
+      '<div class="stat-table">' + rows + '</div>' +
+      '<div class="reset-wrap">' +
+        '<button class="btn danger" id="reset-btn" type="button">Сбросить прогресс</button>' +
+        '<p class="reset-note" id="reset-note" hidden>Нажмите ещё раз, чтобы удалить прогресс и историю вариантов.</p>' +
+      '</div>';
+
+    var resetButton = document.getElementById("reset-btn");
+    var resetNote = document.getElementById("reset-note");
+    var armed = false;
+    var timer = null;
+    resetButton.addEventListener("click", function () {
+      if (!armed) {
+        armed = true;
+        resetNote.hidden = false;
+        resetButton.textContent = "Подтвердить сброс";
+        timer = setTimeout(function () {
+          armed = false;
+          resetNote.hidden = true;
+          resetButton.textContent = "Сбросить прогресс";
+        }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      progress = emptyProgress();
+      clearVariant();
+      saveProgress();
+      renderStats();
+    });
+  }
+
+  window.addEventListener("hashchange", render);
+  if (!location.hash) {
+    location.replace("#/");
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
+
