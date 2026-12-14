@@ -488,6 +488,7 @@
       lastDay: null,
       lastTask: null,
       recent: {},
+      practiceRecent: {},
       variants: [],
       lastVariant: null
     };
@@ -505,6 +506,7 @@
         lastDay: parsed.lastDay || null,
         lastTask: parsed.lastTask || null,
         recent: parsed.recent && typeof parsed.recent === "object" ? parsed.recent : {},
+        practiceRecent: parsed.practiceRecent && typeof parsed.practiceRecent === "object" ? parsed.practiceRecent : {},
         variants: Array.isArray(parsed.variants) ? parsed.variants : [],
         lastVariant: parsed.lastVariant || null
       };
@@ -658,6 +660,35 @@
       result[j] = temp;
     }
     return result;
+  }
+
+  function practiceRecent(subjectKey) {
+    var stored = progress.practiceRecent && progress.practiceRecent[subjectKey];
+    return Array.isArray(stored) ? stored.slice() : [];
+  }
+
+  function markPracticeSeen(subject, taskId) {
+    var key = subject.key;
+    var recent = practiceRecent(key);
+    if (recent.indexOf(taskId) === -1) recent.push(taskId);
+    progress.practiceRecent[key] = recent.slice(-subject.tasks.length);
+    saveProgress();
+  }
+
+  function pickPracticeNext(subject, currentTask) {
+    var pool = subject.tasks.filter(function (task) { return task.id !== currentTask.id; });
+    if (!pool.length) return null;
+    var key = subject.key;
+    var recent = practiceRecent(key).filter(function (id) {
+      return pool.some(function (task) { return task.id === id; });
+    });
+    var fresh = pool.filter(function (task) { return recent.indexOf(task.id) === -1; });
+    if (!fresh.length) {
+      progress.practiceRecent[key] = [];
+      fresh = pool.slice();
+    }
+    var next = fresh[Math.floor(Math.random() * fresh.length)];
+    return next;
   }
 
   function isAnswered(value) {
@@ -1031,22 +1062,28 @@
     var key = recentKey(subject.key, difficulty);
     var recent = Array.isArray(progress.recent[key]) ? progress.recent[key] : [];
     var fresh = pool.filter(function (task) { return recent.indexOf(task.id) === -1; });
+    if (!fresh.length) {
+      progress.recent[key] = [];
+      recent = [];
+      fresh = pool.slice();
+    }
     var selected = shuffle(fresh).slice(0, count);
     if (selected.length < count) {
       var selectedNow = selected.map(function (task) { return task.id; });
       var rest = pool
         .filter(function (task) { return selectedNow.indexOf(task.id) === -1; })
         .sort(function (a, b) { return recent.indexOf(a.id) - recent.indexOf(b.id); });
-      selected = selected.concat(rest.slice(0, count - selected.length));
+      selected = selected.concat(shuffle(rest).slice(0, count - selected.length));
     }
-    selected = shuffle(selected);
+    var freshSelected = selected.filter(function (task) { return fresh.indexOf(task) !== -1; });
+    var repeatSelected = selected.filter(function (task) { return fresh.indexOf(task) === -1; });
+    selected = shuffle(freshSelected).concat(shuffle(repeatSelected));
 
     var selectedIds = selected.map(function (task) { return task.id; });
     var updatedRecent = recent.concat(selectedIds).filter(function (id, index, array) {
       return array.indexOf(id) === index && pool.some(function (task) { return task.id === id; });
     });
-    var recentLimit = Math.max(pool.length - 1, 1);
-    progress.recent[key] = updatedRecent.slice(-recentLimit);
+    progress.recent[key] = updatedRecent.slice(-pool.length);
     saveProgress();
 
     currentVariant = {
@@ -1390,6 +1427,8 @@
 
   function renderTask(task) {
     var subject = BY_KEY.get(task.subjectKey);
+    if (!subject) return;
+    markPracticeSeen(subject, task.id);
     var prior = progress.tasks[task.id];
     var priorLine = prior && prior.attempts
       ? '<p class="prior">Предыдущая попытка: ' + (prior.correct ? "верно" : "неверно") + '. Можно попробовать снова.</p>'
@@ -1532,13 +1571,13 @@
       }
       afterActions.hidden = false;
 
-      var index = subject.tasks.findIndex(function (candidate) { return candidate.id === task.id; });
-      var next = subject.tasks[(index + 1) % subject.tasks.length];
-      if (next.id === task.id) {
-        var alternative = subject.tasks.find(function (candidate) { return candidate.id !== task.id; });
-        if (alternative) next = alternative;
+      var next = pickPracticeNext(subject, task);
+      if (next) {
+        nextButton.href = "#/task/" + next.id;
+        nextButton.hidden = false;
+      } else {
+        nextButton.hidden = true;
       }
-      nextButton.href = "#/task/" + next.id;
       if (correct !== null) recordAnswer(task, correct);
     }
 
