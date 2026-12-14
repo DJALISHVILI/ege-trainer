@@ -307,6 +307,7 @@
     border-radius:10px;
   }
   .resume-banner p{margin:0;flex:1;min-width:220px;font-size:14px}
+  .next-ready{margin:16px 0 0}
   .variant-head{
     display:flex;justify-content:space-between;gap:18px;align-items:flex-start;
     padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px;
@@ -853,7 +854,9 @@
       return TASKS.has(id);
     }) ? currentVariant : null;
     var primaryHref = activeVariant ? "#/variant/run" : "#/variant";
-    var primaryText = activeVariant ? "Продолжить вариант" : "Собрать вариант";
+    var primaryText = activeVariant
+      ? (activeVariant.prepared ? "Начать следующий вариант" : "Продолжить вариант")
+      : "Собрать вариант";
     var secondaryHref = last ? "#/task/" + last.id : "#/subject/russian";
     var secondaryText = last ? "Продолжить: " + last.subjectTitle : "Начать с русского языка";
     var subjectCards = SUBJECTS.map(function (subject) {
@@ -993,7 +996,11 @@
       var answered = currentVariant.taskIds.filter(function (id) {
         return isAnswered(currentVariant.answers[id]);
       }).length;
-      resume = '<div class="resume-banner"><p>Незавершённый вариант: <strong>' + esc(activeSubject.title) + '</strong> · ' + answered + ' из ' + currentVariant.taskIds.length + ' отвечено.</p><a class="btn primary" href="#/variant/run">Продолжить</a></div>';
+      var resumeText = currentVariant.prepared
+        ? 'Следующий вариант готов: <strong>' + esc(activeSubject.title) + '</strong> · ' + currentVariant.taskIds.length + ' ' + tasksWord(currentVariant.taskIds.length) + '.'
+        : 'Незавершённый вариант: <strong>' + esc(activeSubject.title) + '</strong> · ' + answered + ' из ' + currentVariant.taskIds.length + ' отвечено.';
+      var resumeAction = currentVariant.prepared ? "Начать" : "Продолжить";
+      resume = '<div class="resume-banner"><p>' + resumeText + '</p><a class="btn primary" href="#/variant/run">' + resumeAction + '</a></div>';
     }
 
     var levelText = ui.variantDifficulty === "all" ? "любой уровень" : levelLabel(ui.variantDifficulty).toLowerCase();
@@ -1053,17 +1060,17 @@
     });
   }
 
-  function startVariant(subjectKey, difficulty, length) {
+  function buildVariant(subjectKey, difficulty, length) {
     var subject = BY_KEY.get(subjectKey);
-    if (!subject) return;
+    if (!subject) return null;
     var pool = difficultyPool(subject, difficulty);
-    if (!pool.length) return;
+    if (!pool.length) return null;
     var count = Math.max(1, Math.min(Number(length) || pool.length, pool.length));
     var key = recentKey(subject.key, difficulty);
     var recent = Array.isArray(progress.recent[key]) ? progress.recent[key] : [];
     var fresh = pool.filter(function (task) { return recent.indexOf(task.id) === -1; });
+    var freshAvailable = fresh.length;
     if (!fresh.length) {
-      progress.recent[key] = [];
       recent = [];
       fresh = pool.slice();
     }
@@ -1079,28 +1086,55 @@
     var repeatSelected = selected.filter(function (task) { return fresh.indexOf(task) === -1; });
     selected = shuffle(freshSelected).concat(shuffle(repeatSelected));
 
-    var selectedIds = selected.map(function (task) { return task.id; });
-    var updatedRecent = recent.concat(selectedIds).filter(function (id, index, array) {
+    return {
+      variant: {
+        id: Date.now().toString(36),
+        subjectKey: subject.key,
+        difficulty: String(difficulty),
+        length: selected.length,
+        taskIds: selected.map(function (task) { return task.id; }),
+        answers: {},
+        index: 0,
+        startedAt: Date.now(),
+        prepared: false,
+        freshCount: Math.min(freshAvailable, freshSelected.length)
+      },
+      freshCount: Math.min(freshAvailable, freshSelected.length)
+    };
+  }
+
+  function commitVariantRecent(variant) {
+    var subject = BY_KEY.get(variant.subjectKey);
+    if (!subject) return;
+    var pool = difficultyPool(subject, variant.difficulty);
+    var key = recentKey(variant.subjectKey, variant.difficulty);
+    var recent = Array.isArray(progress.recent[key]) ? progress.recent[key] : [];
+    var updatedRecent = recent.concat(variant.taskIds).filter(function (id, index, array) {
       return array.indexOf(id) === index && pool.some(function (task) { return task.id === id; });
     });
     progress.recent[key] = updatedRecent.slice(-pool.length);
     saveProgress();
+  }
 
-    currentVariant = {
-      id: Date.now().toString(36),
-      subjectKey: subject.key,
-      difficulty: String(difficulty),
-      length: selected.length,
-      taskIds: selected.map(function (task) { return task.id; }),
-      answers: {},
-      index: 0,
-      startedAt: Date.now()
-    };
+  function startVariant(subjectKey, difficulty, length) {
+    var built = buildVariant(subjectKey, difficulty, length);
+    if (!built) return;
+    currentVariant = built.variant;
+    commitVariantRecent(currentVariant);
     saveVariant();
-    ui.variantSubject = subject.key;
-    ui.variantDifficulty = String(difficulty);
-    ui.variantLength = count;
+    ui.variantSubject = currentVariant.subjectKey;
+    ui.variantDifficulty = currentVariant.difficulty;
+    ui.variantLength = currentVariant.length;
     location.hash = "#/variant/run";
+  }
+
+  function prepareNextVariant(subjectKey, difficulty, length) {
+    var built = buildVariant(subjectKey, difficulty, length);
+    if (!built) return null;
+    built.variant.prepared = true;
+    currentVariant = built.variant;
+    saveVariant();
+    return currentVariant;
   }
 
   function renderVariantRun() {
@@ -1123,6 +1157,12 @@
     }
     if (!currentVariant.answers || typeof currentVariant.answers !== "object") {
       currentVariant.answers = {};
+    }
+    if (currentVariant.prepared) {
+      commitVariantRecent(currentVariant);
+      currentVariant.prepared = false;
+      currentVariant.startedAt = Date.now();
+      saveVariant();
     }
     var index = Math.min(Math.max(Number(currentVariant.index) || 0, 0), tasks.length - 1);
     currentVariant.index = index;
@@ -1350,6 +1390,7 @@
     saveProgress();
     stopTimer();
     clearVariant();
+    prepareNextVariant(summary.subjectKey, summary.difficulty, summary.length);
     location.hash = "#/variant/result";
   }
 
@@ -1370,6 +1411,21 @@
     var percent = result.length ? Math.round(result.correct * 100 / result.length) : 0;
     var verdict = percent >= 80 ? "Отличный результат" : percent >= 60 ? "Хороший результат" : "Есть над чем поработать";
     var difficultyText = result.difficulty === "all" ? "любой уровень" : levelLabel(result.difficulty).toLowerCase();
+
+    var nextReady = currentVariant && currentVariant.prepared &&
+      currentVariant.subjectKey === result.subjectKey &&
+      currentVariant.length === result.length;
+    if (!nextReady && !currentVariant) {
+      nextReady = !!prepareNextVariant(result.subjectKey, result.difficulty, result.length);
+    }
+    var nextCard = "";
+    if (nextReady) {
+      var freshCount = Number(currentVariant.freshCount) || 0;
+      var nextNote = "Новых заданий: " + freshCount + " из " + currentVariant.length + ".";
+      nextCard = '<div class="resume-banner next-ready"><p><strong>Следующий вариант готов.</strong> ' +
+        currentVariant.length + ' ' + tasksWord(currentVariant.length) + '. ' + nextNote +
+        '</p><button class="btn primary" id="next-ready-btn" type="button">Начать</button></div>';
+    }
 
     var wrongHtml = wrong.map(function (item) {
       var index = result.taskIds.indexOf(item.taskId);
@@ -1401,11 +1457,12 @@
         '<div class="score-meta">' +
           '<p class="score-verdict">' + verdict + '</p>' +
           '<p>' + percent + '% правильных · ' + result.answered + ' отвечено · ' + formatDuration(result.duration) + '</p>' +
-          '<p>Разбор ошибок уже доступен ниже. Новый вариант по возможности соберётся из других заданий.</p>' +
+          '<p>Разбор ошибок доступен ниже. Следующий вариант уже собран и сначала берёт задания, которых не было.</p>' +
         '</div>' +
       '</div>' +
+      nextCard +
       '<div class="result-actions">' +
-        '<button class="btn primary" id="new-variant-btn" type="button">Новый вариант</button>' +
+        (nextReady ? '' : '<button class="btn primary" id="new-variant-btn" type="button">Новый вариант</button>') +
         (wrong.length ? '<button class="btn" id="review-btn" type="button">Разобрать ошибки</button>' : '') +
         '<a class="btn" href="#/subject/' + subject.key + '">К предмету</a>' +
       '</div>' +
@@ -1413,9 +1470,18 @@
       (wrong.length ? '<div class="review-list">' + wrongHtml + '</div>' : '<div class="empty">Ошибок нет. Все задания решены верно.</div>') +
       (right.length ? '<details class="review-correct"><summary>Верные задания (' + right.length + ')</summary><ul>' + rightHtml + '</ul></details>' : '');
 
-    document.getElementById("new-variant-btn").addEventListener("click", function () {
-      startVariant(result.subjectKey, result.difficulty, result.length);
-    });
+    var newVariantButton = document.getElementById("new-variant-btn");
+    if (newVariantButton) {
+      newVariantButton.addEventListener("click", function () {
+        startVariant(result.subjectKey, result.difficulty, result.length);
+      });
+    }
+    var nextReadyButton = document.getElementById("next-ready-btn");
+    if (nextReadyButton) {
+      nextReadyButton.addEventListener("click", function () {
+        location.hash = "#/variant/run";
+      });
+    }
     var reviewButton = document.getElementById("review-btn");
     if (reviewButton) {
       reviewButton.addEventListener("click", function () {
